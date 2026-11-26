@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="th" data-role="admin">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ระบบจัดการข้อมูล (Admin) | Teacher KMS นางสาวพัชรา ทาเอื้อ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Prompt', 'Sarabun', 'sans-serif'], body: ['Sarabun', 'sans-serif'] },
+          colors: {
+            kmsPurple: { 50: '#FAF6FB', 100: '#F4ECF7', 200: '#E7D8EF', 300: '#D5B9E1', 400: '#B98CCA', 500: '#9A5DAE', 600: '#814297', 700: '#742B90', 800: '#5B2072', 900: '#431853', 950: '#2A0F35' },
+            kmsGold: { 300: '#D5B9E1', 400: '#B98CCA', 500: '#9A5DAE' }
+          },
+          boxShadow: { 'kms-card': '0 4px 20px -2px rgba(116, 43, 144, 0.08)', 'kms-pill': '0 4px 12px rgba(116, 43, 144, 0.28)' }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="../assets/css/kms-theme.css">
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+  <nav id="topNavBar" class="bg-white/95 backdrop-blur-md border-b border-purple-200/80 shadow-sm sticky top-0 z-30 no-print"></nav>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <!-- LOGIN GATE -->
+    <div id="adminLoginBox" class="max-w-md mx-auto my-10 bg-white rounded-3xl shadow-kms-card border border-purple-200 overflow-hidden">
+      <div class="section-header-gradient px-6 py-5 text-white text-center">
+        <div class="w-12 h-12 rounded-2xl bg-white/15 mx-auto flex items-center justify-center mb-2">
+          <i data-lucide="shield-check" class="w-6 h-6 text-kmsGold-300"></i>
+        </div>
+        <h1 class="text-lg font-bold">เข้าสู่ระบบผู้ดูแล (Admin Mode)</h1>
+        <p class="text-xs text-purple-200 mt-1">สำหรับแก้ไข เพิ่ม หรือลบข้อมูลใน Teacher KMS</p>
+      </div>
+      <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">รหัสผ่านผู้ดูแลระบบ (Admin PIN)</label>
+          <input type="password" id="adminPinInput" required placeholder="กรอกรหัสผ่าน (ค่าเริ่มต้น: admin2569)" class="w-full px-4 py-2.5 rounded-xl border border-purple-200 bg-purple-50/40 text-sm focus:outline-none focus:ring-2 focus:ring-kmsPurple-600">
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-kmsPurple-700 hover:bg-kmsPurple-800 text-white font-bold text-sm shadow transition">
+          เข้าสู่ระบบจัดการข้อมูล
+        </button>
+        <div class="text-center">
+          <a href="../index.html" class="text-xs text-slate-500 hover:text-kmsPurple-800 underline">กลับไปยังหน้าสำหรับผู้เยี่ยมชม (ดูอย่างเดียว)</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- ADMIN WORKSPACE (HIDDEN UNTIL LOGGED IN) -->
+    <div id="adminWorkspace" class="hidden space-y-6">
+      <!-- Top Control Bar -->
+      <div class="bg-white rounded-2xl shadow-kms-card border border-purple-200 overflow-hidden">
+        <div class="section-header-gradient px-5 py-4 text-white flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-md bg-amber-400 text-kmsPurple-950 text-[11px] font-extrabold">ADMIN PANEL • สิทธิ์แก้ไขข้อมูล</span>
+            <h2 class="text-lg sm:text-xl font-bold mt-1">ระบบจัดการฐานข้อมูล Teacher KMS &amp; Google Sheet</h2>
+            <p class="text-xs text-purple-100">นางสาวพัชรา ทาเอื้อ • โรงเรียนนครสวรรค์</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openAdminModal()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-kmsPurple-950 text-xs font-bold shadow flex items-center gap-1.5">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> เพิ่มเอกสาร / กิจกรรมใหม่
+            </button>
+            <button onclick="adminLogout()" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold flex items-center gap-1">
+              <i data-lucide="log-out" class="w-4 h-4"></i> ออกจากระบบ Admin
+            </button>
+          </div>
+        </div>
+
+        <!-- Google Sheet API Connection Settings -->
+        <div class="p-4 bg-purple-50/70 border-b border-purple-100 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex-1">
+            <label class="block text-xs font-bold text-kmsPurple-950 mb-1">🔗 ลิงก์เชื่อมต่อฐานข้อมูล Google Sheet (Google Apps Script Web App URL):</label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="url" id="gsheetUrlInput" placeholder="https://script.google.com/macros/s/...../exec" class="flex-1 px-3 py-1.5 rounded-xl border border-purple-200 bg-white text-xs">
+              <button onclick="saveGoogleSheetUrl()" class="px-4 py-1.5 rounded-xl bg-kmsPurple-700 hover:bg-kmsPurple-800 text-white text-xs font-bold shrink-0">บันทึกการเชื่อมต่อ</button>
+              <button onclick="syncFromGoogleSheet()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shrink-0 flex items-center justify-center gap-1">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> ซิงค์ข้อมูลล่าสุด
+              </button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="exportAdminJSON()" class="px-3 py-2 rounded-xl bg-white border border-purple-200 text-kmsPurple-900 text-xs font-bold hover:bg-purple-50">สำรอง JSON</button>
+            <button onclick="exportAdminCSV()" class="px-3 py-2 rounded-xl bg-white border border-emerald-200 text-emerald-800 text-xs font-bold hover:bg-emerald-50">ส่งออก Excel (CSV)</button>
+          </div>
+        </div>
+
+        <!-- Filter & Table -->
+        <div class="p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+              <label class="text-xs font-bold text-slate-700">กรองตามหมวดหมู่:</label>
+              <select id="adminFilterCat" onchange="renderAdminTable()" class="px-3 py-1.5 rounded-xl border border-purple-200 text-xs font-semibold bg-white"></select>
+            </div>
+            <span id="adminRecordCount" class="text-xs font-bold text-kmsPurple-800"></span>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-purple-200">
+            <table class="w-full border-collapse text-xs">
+              <thead>
+                <tr class="section-header-gradient text-white">
+                  <th class="p-2.5 text-left">หมวดหมู่</th>
+                  <th class="p-2.5 text-left">ชื่อเรื่อง / เอกสาร</th>
+                  <th class="p-2.5 text-left">รายวิชา / วันที่</th>
+                  <th class="p-2.5 text-center">ลิงก์เอกสาร</th>
+                  <th class="p-2.5 text-center w-28">จัดการ</th>
+                </tr>
+              </thead>
+              <tbody id="adminTableBody" class="divide-y divide-purple-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ADD / EDIT MODAL -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-purple-200 overflow-hidden">
+      <div class="section-header-gradient px-6 py-4 text-white flex items-center justify-between">
+        <h3 id="adminModalTitle" class="text-base font-bold">เพิ่มข้อมูลใหม่ในฐานข้อมูล</h3>
+        <button onclick="closeAdminModal()" class="p-1.5 rounded-xl hover:bg-white/15"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="submitAdminRecord(event)" class="p-6 space-y-3.5 max-h-[82vh] overflow-y-auto">
+        <input type="hidden" id="editRecordId">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">หมวดหมู่หัวข้อ (12 ด้าน / ข่าวประชาสัมพันธ์)</label>
+          <select id="formCategory" required class="w-full px-3.5 py-2 bg-purple-50/50 border border-purple-200 rounded-xl text-sm font-medium"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">ชื่อเรื่อง / เอกสาร / กิจกรรม *</label>
+          <input type="text" id="formTitle" required class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">วันที่ / ภาคเรียน</label>
+            <input type="text" id="formDate" placeholder="เช่น 26 พ.ย. 2569" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ระดับชั้น / รายวิชา</label>
+            <input type="text" id="formSubject" placeholder="เช่น ส22107 ม.2" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">รายละเอียดสรุป</label>
+          <textarea id="formDesc" rows="3" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">ลิงก์เอกสาร (Google Drive / Canva / ไฟล์ในโฟลเดอร์ documents/)</label>
+          <input type="text" id="formLink" placeholder="https://drive.google.com/... หรือ documents/01_curriculum/..." class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+        </div>
+        <div class="pt-3 border-t border-slate-100 flex justify-end gap-2">
+          <button type="button" onclick="closeAdminModal()" class="px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl">ยกเลิก</button>
+          <button type="submit" class="px-5 py-2 bg-kmsPurple-700 hover:bg-kmsPurple-800 text-white text-xs font-bold rounded-xl shadow">บันทึกข้อมูลลงฐานข้อมูล</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer id="footerContainer" class="footer-wave-bg text-white mt-8 relative overflow-hidden no-print"></footer>
+
+  <script src="../assets/js/kms-core.js"></script>
+  <script>
+    const DEFAULT_LOCAL_PIN = 'admin2569';
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const pin = document.getElementById('adminPinInput').value.trim();
+      if (!pin) return;
+
+      if (KMS_CONFIG.GOOGLE_SHEET_API_URL) {
+        try {
+          const res = await fetch(KMS_CONFIG.GOOGLE_SHEET_API_URL, {
+            method: 'POST',
+            body: JSON.stringify({ action: 'verifyAdmin', adminPin: pin })
+          });
+          const json = await res.json();
+          if (json.status !== 'success') {
+            alert(json.message || 'รหัสผ่านไม่ถูกต้อง');
+            return;
+          }
+        } catch (err) {
+          alert('ไม่สามารถติดต่อ Google Sheet API ได้ กรุณาตรวจสอบ URL');
+          return;
+        }
+      } else if (pin !== DEFAULT_LOCAL_PIN) {
+        alert('รหัสผ่านไม่ถูกต้อง (ค่าเริ่มต้นคือ admin2569)');
+        return;
+      }
+
+      sessionStorage.setItem(KMS_CONFIG.ADMIN_SESSION_KEY, pin);
+      unlockAdminUI();
+    }
+
+    function unlockAdminUI() {
+      document.getElementById('adminLoginBox').classList.add('hidden');
+      document.getElementById('adminWorkspace').classList.remove('hidden');
+      document.getElementById('gsheetUrlInput').value = KMS_CONFIG.GOOGLE_SHEET_API_URL;
+      populateCategoryDropdowns();
+      renderAdminTable();
+      lucide.createIcons();
+    }
+
+    function adminLogout() {
+      sessionStorage.removeItem(KMS_CONFIG.ADMIN_SESSION_KEY);
+      location.reload();
+    }
+
+    function populateCategoryDropdowns() {
+      const opts = [
+        ...TWELVE_TOPICS.map(t => `<option value="${t.id}">${t.icon} ${t.title}</option>`),
+        `<option value="news">📢 ภาระงาน / ข่าวประชาสัมพันธ์</option>`
+      ].join('');
+      document.getElementById('formCategory').innerHTML = opts;
+      document.getElementById('adminFilterCat').innerHTML = `<option value="all">ทั้งหมดทุกหมวดหมู่ (${kmsRecords.length})</option>` + opts;
+    }
+
+    function renderAdminTable() {
+      const filter = document.getElementById('adminFilterCat').value || 'all';
+      const list = filter === 'all' ? kmsRecords : kmsRecords.filter(r => r.category === filter);
+      document.getElementById('adminRecordCount').textContent = `แสดง ${list.length} รายการ`;
+
+      document.getElementById('adminTableBody').innerHTML = list.map(r => {
+        const t = TWELVE_TOPICS.find(x => x.id === r.category);
+        const catLabel = t ? `${t.icon} ${t.short}` : '📢 ประชาสัมพันธ์';
+        return `
+          <tr class="hover:bg-purple-50/40">
+            <td class="p-2.5 font-semibold text-kmsPurple-900 whitespace-nowrap">${catLabel}</td>
+            <td class="p-2.5">
+              <div class="font-bold text-slate-800">${r.title}</div>
+              <div class="text-[11px] text-slate-500 line-clamp-1">${r.desc || ''}</div>
+            </td>
+            <td class="p-2.5 text-slate-600 whitespace-nowrap">${r.subject || '-'}<br><span class="text-[10px] text-slate-400">${r.date || ''}</span></td>
+            <td class="p-2.5 text-center">${r.link ? `<a href="${getAssetHref(r.link)}" target="_blank" class="text-kmsPurple-700 underline font-semibold">เปิดลิงก์</a>` : '-'}</td>
+            <td class="p-2.5 text-center whitespace-nowrap">
+              <button onclick="openAdminModal('${r.id}')" class="px-2 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold mr-1">แก้ไข</button>
+              <button onclick="deleteAdminRecord('${r.id}')" class="px-2 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold">ลบ</button>
+            </td>
+          </tr>`;
+      }).join('');
+    }
+
+    function openAdminModal(editId = '') {
+      document.getElementById('editRecordId').value = editId;
+      if (editId) {
+        const rec = kmsRecords.find(r => r.id === editId);
+        document.getElementById('adminModalTitle').textContent = 'แก้ไขข้อมูลเอกสาร';
+        document.getElementById('formCategory').value = rec.category;
+        document.getElementById('formTitle').value = rec.title;
+        document.getElementById('formDate').value = rec.date || '';
+        document.getElementById('formSubject').value = rec.subject || '';
+        document.getElementById('formDesc').value = rec.desc || '';
+        document.getElementById('formLink').value = rec.link || '';
+      } else {
+        document.getElementById('adminModalTitle').textContent = 'เพิ่มเอกสาร / กิจกรรมใหม่';
+        document.getElementById('formTitle').value = '';
+        document.getElementById('formDate').value = '26 พ.ย. 2569';
+        document.getElementById('formSubject').value = '';
+        document.getElementById('formDesc').value = '';
+        document.getElementById('formLink').value = '';
+      }
+      document.getElementById('adminModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeAdminModal() {
+      document.getElementById('adminModal').classList.add('hidden');
+    }
+
+    async function submitAdminRecord(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editRecordId').value;
+      const pin = sessionStorage.getItem(KMS_CONFIG.ADMIN_SESSION_KEY) || '';
+      const recordData = {
+        id: editId || ('kms-' + Date.now()),
+        category: document.getElementById('formCategory').value,
+        title: document.getElementById('formTitle').value.trim(),
+        date: document.getElementById('formDate').value.trim(),
+        subject: document.getElementById('formSubject').value.trim(),
+        desc: document.getElementById('formDesc').value.trim(),
+        link: document.getElementById('formLink').value.trim()
+      };
+
+      if (KMS_CONFIG.GOOGLE_SHEET_API_URL) {
+        try {
+          const res = await fetch(KMS_CONFIG.GOOGLE_SHEET_API_URL, {
+            method: 'POST',
+            body: JSON.stringify({ action: editId ? 'update' : 'add', adminPin: pin, record: recordData })
+          });
+          const json = await res.json();
+          if (json.status !== 'success') {
+            alert(json.message || 'บันทึกไปยัง Google Sheet ไม่สำเร็จ');
+            return;
+          }
+        } catch (err) {
+          alert('เกิดข้อผิดพลาดในการเชื่อมต่อ Google Sheet');
+          return;
+        }
+      }
+
+      if (editId) {
+        const idx = kmsRecords.findIndex(r => r.id === editId);
+        if (idx !== -1) kmsRecords[idx] = recordData;
+      } else {
+        kmsRecords.unshift(recordData);
+      }
+      localStorage.setItem(KMS_CONFIG.STORAGE_KEY, JSON.stringify(kmsRecords));
+      closeAdminModal();
+      populateCategoryDropdowns();
+      renderAdminTable();
+      showToast('บันทึกข้อมูลเรียบร้อยแล้ว');
+    }
+
+    async function deleteAdminRecord(id) {
+      if (!confirm('ยืนยันการลบรายการนี้?')) return;
+      const pin = sessionStorage.getItem(KMS_CONFIG.ADMIN_SESSION_KEY) || '';
+      if (KMS_CONFIG.GOOGLE_SHEET_API_URL) {
+        try {
+          await fetch(KMS_CONFIG.GOOGLE_SHEET_API_URL, {
+            method: 'POST',
+            body: JSON.stringify({ action: 'delete', adminPin: pin, id: id })
+          });
+        } catch (e) {}
+      }
+      kmsRecords = kmsRecords.filter(r => r.id !== id);
+      localStorage.setItem(KMS_CONFIG.STORAGE_KEY, JSON.stringify(kmsRecords));
+      populateCategoryDropdowns();
+      renderAdminTable();
+      showToast('ลบรายการเรียบร้อยแล้ว');
+    }
+
+    function saveGoogleSheetUrl() {
+      const url = document.getElementById('gsheetUrlInput').value.trim();
+      localStorage.setItem('kms_gsheet_api_url', url);
+      KMS_CONFIG.GOOGLE_SHEET_API_URL = url;
+      showToast('บันทึก URL ของ Google Sheet API เรียบร้อยแล้ว');
+    }
+
+    async function syncFromGoogleSheet() {
+      if (!KMS_CONFIG.GOOGLE_SHEET_API_URL) {
+        alert('กรุณากรอก URL ของ Google Apps Script Web App ก่อน');
+        return;
+      }
+      await loadKmsData();
+      populateCategoryDropdowns();
+      renderAdminTable();
+      showToast('ซิงค์ข้อมูลจาก Google Sheet สำเร็จ');
+    }
+
+    function exportAdminJSON() {
+      const url = URL.createObjectURL(new Blob([JSON.stringify(kmsRecords, null, 2)], { type: 'application/json' }));
+      Object.assign(document.createElement('a'), { href: url, download: 'TeacherKMS_Patchara_Backup.json' }).click();
+    }
+
+    function exportAdminCSV() {
+      const headers = ['id', 'category', 'title', 'date', 'subject', 'desc', 'link'];
+      const rows = kmsRecords.map(r => headers.map(h => `"${String(r[h] || '').replace(/"/g, '""')}"`).join(','));
+      const url = URL.createObjectURL(new Blob(['﻿' + [headers.join(','), ...rows].join('
+')], { type: 'text/csv;charset=utf-8;' }));
+      Object.assign(document.createElement('a'), { href: url, download: 'KMS_Records_GoogleSheet_Import.csv' }).click();
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadKmsData();
+      renderCommonShell('admin');
+      if (sessionStorage.getItem(KMS_CONFIG.ADMIN_SESSION_KEY)) {
+        unlockAdminUI();
+      }
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

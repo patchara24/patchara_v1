@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="th" data-role="user">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ตารางการสอน | Teacher KMS นางสาวพัชรา ทาเอื้อ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Prompt', 'Sarabun', 'sans-serif'], body: ['Sarabun', 'sans-serif'] },
+          colors: {
+            kmsPurple: { 50: '#FAF6FB', 100: '#F4ECF7', 200: '#E7D8EF', 300: '#D5B9E1', 400: '#B98CCA', 500: '#9A5DAE', 600: '#814297', 700: '#742B90', 800: '#5B2072', 900: '#431853', 950: '#2A0F35' },
+            kmsGold: { 300: '#D5B9E1', 400: '#B98CCA', 500: '#9A5DAE' }, nsPurple: { 50:'#F5F3FF',100:'#EDE9FE',200:'#DDD6FE',500:'#8B5CF6',600:'#7C3AED',700:'#6D28D9',800:'#5B21B6',900:'#4C1D95' }, nsGold: { 50:'#FFFBEB',100:'#FEF3C7',400:'#FBBF24',500:'#F59E0B',600:'#D97706' }
+          },
+          boxShadow: { 'kms-card': '0 4px 20px -2px rgba(116, 43, 144, 0.08)', 'kms-pill': '0 4px 12px rgba(116, 43, 144, 0.28)' }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/kms-theme.css">
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+  <nav id="topNavBar" class="bg-white/95 backdrop-blur-md border-b border-purple-200/80 shadow-sm sticky top-0 z-30 no-print gsite-hide"></nav>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <aside id="leftSidebarContainer" class="lg:col-span-3 space-y-4 no-print"></aside>
+      <div class="lg:col-span-9 space-y-6">
+        
+  <div class="bg-white rounded-2xl shadow-kms-card border border-purple-200/80 overflow-hidden">
+    <div class="section-header-gradient px-5 py-4 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl shrink-0">🗓️</span>
+        <div>
+          <span class="px-2 py-0.5 text-[11px] font-bold bg-kmsGold-400 text-kmsPurple-950 rounded-md">17 คาบ/สัปดาห์</span>
+          <h2 class="text-lg sm:text-xl font-bold mt-0.5">ตารางการสอน ภาคเรียนที่ 2 ปีการศึกษา 2569</h2>
+          <p class="text-xs text-purple-100">นางสาวพัชรา ทาเอื้อ • กลุ่มสาระการเรียนรู้สังคมศึกษา ศาสนา และวัฒนธรรม</p>
+        </div>
+      </div>
+      <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition flex items-center gap-1.5 self-start sm:self-auto no-print">
+        <i data-lucide="printer" class="w-4 h-4"></i> พิมพ์ตารางสอน
+      </button>
+    </div>
+    <!-- View Switcher & Search/Filter Controls -->
+<div class="bg-white p-4 rounded-2xl border border-purple-100 shadow-sm mb-6 no-print">
+<div class="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4">
+<!-- View Tabs -->
+<div class="flex flex-wrap bg-purple-50/80 p-1 rounded-xl self-start border border-purple-100 gap-1">
+<button onclick="switchView('timetable')" id="tabTimetable" class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold bg-nsPurple-700 text-white shadow-sm transition">
+<i data-lucide="table-2" class="w-4 h-4"></i> ตารางสอน 2/2569
+</button>
+<button onclick="switchView('calendar')" id="tabCalendar" class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-nsPurple-800 transition">
+<i data-lucide="calendar" class="w-4 h-4"></i> ปฏิทินการสอน
+</button>
+<button onclick="switchView('agenda')" id="tabAgenda" class="flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-nsPurple-800 transition">
+<i data-lucide="list-todo" class="w-4 h-4"></i> รายการภาระงาน
+</button>
+</div>
+<!-- Search & Status Filter -->
+<div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1 md:max-w-lg">
+<div class="relative flex-1">
+<i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+<input type="text" id="searchInput" oninput="applyFilters()" placeholder="ค้นหาชื่องาน, วิชา, ตัวชี้วัด PA..." class="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-nsPurple-500/20 focus:border-nsPurple-500">
+</div>
+</div>
+</div>
+</div>
+<!-- VIEW 1: MONTHLY CALENDAR VIEW -->
+<div id="viewCalendar" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Calendar Grid (2 cols on lg) -->
+<div class="lg:col-span-2 bg-white rounded-2xl border border-purple-100 shadow-sm overflow-hidden flex flex-col">
+<!-- Calendar Header -->
+<div class="p-4 sm:p-5 border-b border-purple-100 flex items-center justify-between bg-purple-50/40">
+<div class="flex items-center gap-3">
+<h2 id="currentMonthYear" class="text-lg sm:text-xl font-bold text-nsPurple-900">พฤศจิกายน 2569</h2>
+<button onclick="goToToday()" class="px-2.5 py-1 text-xs font-semibold bg-purple-100 text-nsPurple-800 hover:bg-purple-200 rounded-lg transition">
+วันนี้
+</button>
+</div>
+<div class="flex items-center gap-1.5">
+<button onclick="changeMonth(-1)" class="p-2 rounded-xl hover:bg-purple-100 text-nsPurple-800 transition" title="เดือนก่อนหน้า">
+<i data-lucide="chevron-left" class="w-5 h-5"></i>
+</button>
+<button onclick="changeMonth(1)" class="p-2 rounded-xl hover:bg-purple-100 text-nsPurple-800 transition" title="เดือนถัดไป">
+<i data-lucide="chevron-right" class="w-5 h-5"></i>
+</button>
+</div>
+</div>
+<!-- Days of Week Header -->
+<div class="grid grid-cols-7 border-b border-slate-100 bg-slate-50/60 text-center py-2.5 text-xs font-bold text-slate-600">
+<div class="text-rose-500">อา.</div>
+<div>จ.</div>
+<div>อ.</div>
+<div>พ.</div>
+<div>พฤ.</div>
+<div>ศ.</div>
+<div class="text-nsPurple-700">ส.</div>
+</div>
+<!-- Calendar Days Grid -->
+<div id="calendarGrid" class="grid grid-cols-7 flex-1 auto-rows-fr bg-slate-100 gap-px">
+<!-- Days generated by JS -->
+</div>
+</div>
+<!-- Selected Day Sidebar (1 col on lg) -->
+<div class="bg-white rounded-2xl border border-purple-100 shadow-sm p-5 flex flex-col h-fit sticky top-24">
+<div class="flex items-center justify-between pb-4 border-b border-slate-100">
+<div>
+<span class="text-xs font-semibold text-nsPurple-800 bg-purple-100 px-2.5 py-1 rounded-lg">รายละเอียดประจำวัน</span>
+<h3 id="selectedDateTitle" class="text-lg font-bold text-slate-800 mt-1.5">วันอังคารที่ 24 พ.ย. 2569</h3>
+</div>
+<button onclick="openTaskModal(selectedDateStr)" class="flex items-center gap-1 px-3 py-2 bg-nsPurple-700 hover:bg-nsPurple-800 text-white text-xs font-semibold rounded-xl shadow-sm transition" title="เพิ่มงานในวันนี้">
+<i data-lucide="plus" class="w-4 h-4"></i> เพิ่มงาน
+</button>
+</div>
+<!-- Daily Timetable Section inside Sidebar -->
+<div id="selectedDayTimetableSection" class="pt-4 pb-3 border-b border-slate-100">
+<!-- Daily periods injected by JS -->
+</div>
+<!-- Daily Tasks Section inside Sidebar -->
+<div class="pt-3">
+<div class="flex items-center justify-between mb-2.5">
+<span class="text-xs font-bold text-slate-700 flex items-center gap-1.5">
+<i data-lucide="clipboard-list" class="w-3.5 h-3.5 text-nsPurple-700"></i>
+บันทึกภาระงาน 12 ด้านวันนี้
+</span>
+</div>
+<div id="selectedDayTasks" class="space-y-3 max-h-[380px] overflow-y-auto">
+<!-- Day tasks generated by JS -->
+</div>
+</div>
+</div>
+</div>
+<!-- VIEW 1.5: WEEKLY TIMETABLE VIEW (ภาคเรียนที่ 2 ปีการศึกษา 2569) -->
+<div id="viewTimetable" class="space-y-5">
+<div class="bg-white rounded-2xl border border-purple-100 shadow-sm p-5 sm:p-6">
+<!-- Timetable Official Header -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-purple-100">
+<div class="flex items-start sm:items-center gap-3.5">
+<div>
+<div class="flex flex-wrap items-center gap-2">
+<h2 class="text-lg sm:text-xl font-bold text-nsPurple-900">ตารางสอน ภาคเรียนที่ 2 ปีการศึกษา 2569</h2>
+<span class="px-2.5 py-0.5 text-xs font-bold bg-nsGold-100 text-amber-900 border border-amber-300 rounded-full">จำนวนคาบสอน: 17 คาบ</span>
+</div>
+<p class="text-xs sm:text-sm text-slate-600 mt-1">
+ครูผู้สอน: <strong class="text-slate-800">นางสาวพัชรา ทาเอื้อ</strong> | กลุ่มสาระฯ: <strong class="text-nsPurple-800">สังคมศึกษา ศาสนา และวัฒนธรรม</strong>
+</p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-2 no-print">
+<button onclick="resetDefaultTimetable()" class="px-3 py-2 text-xs font-medium text-slate-600 hover:text-nsPurple-800 bg-slate-100 hover:bg-purple-50 rounded-xl transition flex items-center gap-1.5">
+<i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> รีเซ็ตตารางสอนเริ่มต้น
+</button>
+<button onclick="window.print()" class="px-3.5 py-2 text-xs font-semibold text-white bg-nsPurple-700 hover:bg-nsPurple-800 rounded-xl shadow-sm transition flex items-center gap-1.5">
+<i data-lucide="printer" class="w-3.5 h-3.5 text-nsGold-400"></i> พิมพ์ตารางสอน
+</button>
+</div>
+</div>
+<!-- Legend / Quick Guide -->
+<div class="flex flex-wrap items-center justify-between gap-2 my-4 text-xs">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-semibold text-slate-600">สัญลักษณ์รายวิชา:</span>
+<span class="px-2.5 py-1 rounded-lg bg-purple-50 text-nsPurple-900 border border-purple-200 font-medium">📘 ส23105 (ม.3)</span>
+<span class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-900 border border-indigo-200 font-medium">📗 ส22107 (ม.2)</span>
+<span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-900 border border-amber-200 font-medium">📙 ส20232</span>
+<span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-900 border border-emerald-200 font-medium">🌱 กิจกรรมพัฒนาผู้เรียน / โฮมรูม / PLC</span>
+</div>
+<span class="text-nsPurple-700 font-medium flex items-center gap-1">
+<i data-lucide="mouse-pointer-click" class="w-3.5 h-3.5"></i> คลิกที่ช่องคาบเรียนเพื่อบันทึกแผน/หลังสอน หรือแก้ไขคาบเรียน
+</span>
+</div>
+<!-- Responsive Timetable Grid Table -->
+<div class="overflow-x-auto rounded-2xl border border-purple-200 shadow-inner">
+<table class="w-full min-w-[640px] lg:min-w-0 table-fixed border-collapse text-center text-[10px] sm:text-xs">
+<thead>
+<tr class="bg-gradient-to-r from-nsPurple-900 via-nsPurple-800 to-nsPurple-700 text-white">
+<th class="px-1 py-1.5 border border-purple-700/60 w-12 sm:w-16 text-[10px] sm:text-xs font-bold">วัน / คาบ</th>
+<th class="px-0.5 py-1 border border-purple-700/60">
+<div class="text-sm font-bold text-nsGold-400">คาบ 0</div>
+<div class="text-[9px] sm:text-[10px] leading-tight font-normal text-purple-100">07:40-08:35</div>
+</th>
+<th class="px-0.5 py-1 border border-purple-700/60">
+<div class="text-sm font-bold">คาบ 1</div>
+<div class="text-[9px] sm:text-[10px] leading-tight font-normal text-purple-200">08:35-09:30</div>
+</th>
+<th class="px-0.5 py-1 border border-purple-700/60">
+<div class="text-sm font-bold">คาบ 2</div>
+<div class="text-[9px] sm:text-[10px] leading-tight font-normal text-purple-200">09:30-10:25</div>
+</th>
+<th class="px-0.5 py-1 border border-purple-700/60">
+<div class="text-sm font-bold">คาบ 3</div>
+<div class="text-[9px] sm:text-[10px] leading-tight font-normal text-purple-200">10:25-11:20</div>
+</th>
+<th class="px-0.5 py-1 border border-purple-700/60">
+<div class="text-sm font-bold">คาบ 4</div>
+<div class="text-[9px] sm:text-[10px] leading-tight font-normal text-purple-200">11:20-12:15</div>
+</th>
+<th class="px-0.5 py-1 border border-purple-700/60">
+<div class="text-sm font-bold">คาบ 5</div>
+<div class="text-[9px] sm:text-[10px] leading-tight font-normal text-purple-200">12:15-13:10</div>
+</th>
+<th class="px-0.5 py-1 border border-purple-700/60">
+<div class="text-sm font-bold">คาบ 6</div>
+<div class="text-[9px] sm:text-[10px] leading-tight font-normal text-purple-200">13:10-14:05</div>
+</th>
+<th class="px-0.5 py-1 border border-purple-700/60">
+<div class="text-sm font-bold">คาบ 7</div>
+<div class="text-[9px] sm:text-[10px] leading-tight font-normal text-purple-200">14:05-15:00</div>
+</th>
+<th class="px-0.5 py-1 border border-purple-700/60">
+<div class="text-sm font-bold">คาบ 8</div>
+<div class="text-[9px] sm:text-[10px] leading-tight font-normal text-purple-200">15:00-15:55</div>
+</th>
+</tr>
+</thead>
+<tbody id="timetableMatrixBody" class="divide-y divide-purple-100 bg-white text-xs">
+<!-- Timetable rows rendered by JS -->
+</tbody>
+</table>
+</div>
+<!-- Official Timetable Footnote -->
+<div class="mt-4 p-3.5 rounded-xl bg-purple-50/70 border border-purple-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-600">
+<p><strong>หมายเหตุ:</strong> ตารางเรียน ทดลองใช้งาน ระหว่างวันที่ 26 - 30 ตุลาคม 2569 (ปรับปรุงแก้ไข ณ วันที่ 24 ต.ค. 69)</p>
+<span class="font-semibold text-nsPurple-800">โรงเรียนนครสวรรค์ สพม.นครสวรรค์</span>
+</div>
+</div>
+</div>
+<!-- VIEW 2: AGENDA / LIST VIEW -->
+<div id="viewAgenda" class="hidden space-y-4">
+<div class="bg-white rounded-2xl border border-purple-100 shadow-sm p-5">
+<div class="flex flex-wrap justify-between items-center gap-2 mb-4">
+<h2 class="text-lg font-bold text-nsPurple-900 flex items-center gap-2">
+<i data-lucide="list-checks" class="w-5 h-5 text-nsPurple-700"></i>
+รายการภาระงานและร่องรอยหลักฐานทั้งหมด (<span id="agendaCount">0</span> รายการ)
+</h2>
+<div class="flex items-center gap-3 no-print">
+<button onclick="resetSampleData()" class="text-xs text-nsPurple-600 hover:text-nsPurple-800 underline font-medium">โหลดข้อมูลตัวอย่างครบ 13 ด้าน</button>
+</div>
+</div>
+<div id="agendaListContainer" class="space-y-3">
+<!-- Agenda items generated by JS -->
+</div>
+</div>
+</div>
+  </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- ADD / EDIT TASK MODAL -->
+<div id="taskModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+<div class="bg-white rounded-3xl max-w-xl w-full shadow-2xl border border-purple-100 overflow-hidden transform transition-all">
+<div class="px-6 py-4 bg-gradient-to-r from-nsPurple-900 to-nsPurple-700 text-white flex items-center justify-between">
+<h3 id="modalTitle" class="text-lg font-bold flex items-center gap-2">
+<i data-lucide="file-plus-2" class="w-5 h-5 text-nsGold-400"></i>
+<span>เพิ่มบันทึก / กำหนดการสอน</span>
+</h3>
+<button onclick="closeTaskModal()" class="p-1.5 text-purple-200 hover:text-white hover:bg-white/10 rounded-xl transition">
+<i data-lucide="x" class="w-5 h-5"></i>
+</button>
+</div>
+<form id="taskForm" onsubmit="saveTask(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+<input type="hidden" id="taskId">
+<!-- Category Selection -->
+<div>
+<label class="block text-sm font-semibold text-slate-700 mb-1.5">หมวดหมู่ภาระงานครู (13 ด้าน) <span class="text-rose-500">*</span></label>
+<select id="taskCategory" onchange="autoSelectPaDomain()" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-nsPurple-500/20 focus:border-nsPurple-500">
+<!-- Options populated by JS -->
+</select>
+</div>
+<!-- Title -->
+<div>
+<label class="block text-sm font-semibold text-slate-700 mb-1.5">ชื่อเรื่อง / กิจกรรม <span class="text-rose-500">*</span></label>
+<input type="text" id="taskTitle" required placeholder="เช่น แผนการจัดการเรียนรู้ Active Learning, นิเทศการสอนรอบที่ 1" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-nsPurple-500/20 focus:border-nsPurple-500">
+</div>
+<!-- Date & Time -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-semibold text-slate-700 mb-1.5">วันที่ดำเนินการ <span class="text-rose-500">*</span></label>
+<input type="date" id="taskDate" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-nsPurple-500/20 focus:border-nsPurple-500">
+</div>
+<div>
+<label class="block text-sm font-semibold text-slate-700 mb-1.5">ช่วงเวลา / คาบเรียน</label>
+<input type="text" id="taskTime" placeholder="เช่น 08:30 - 09:20 (คาบ 1)" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-nsPurple-500/20 focus:border-nsPurple-500">
+</div>
+</div>
+<!-- Subject/Grade & Status -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-semibold text-slate-700 mb-1.5">รายวิชา / ระดับชั้น / กลุ่มเป้าหมาย</label>
+<input type="text" id="taskSubject" placeholder="เช่น วิทยาศาสตร์ ม.2/1" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-nsPurple-500/20 focus:border-nsPurple-500">
+</div>
+<div>
+<label class="block text-sm font-semibold text-slate-700 mb-1.5">สถานะการดำเนินงาน</label>
+<select id="taskStatus" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-nsPurple-500/20 focus:border-nsPurple-500">
+<option value="pending">📌 รอดำเนินการ</option>
+<option value="in_progress">⏳ กำลังดำเนินการ</option>
+<option value="completed">✅ เสร็จสิ้นแล้ว</option>
+</select>
+</div>
+</div>
+<!-- Description / Notes -->
+<div>
+<label class="block text-sm font-semibold text-slate-700 mb-1.5">รายละเอียด / บันทึกหลังสอน / ผลลัพธ์ที่เกิดกับผู้เรียน</label>
+<textarea id="taskNotes" rows="3" placeholder="บันทึกรายละเอียดกิจกรรม ปัญหาที่พบ หรือผลลัพธ์ที่เกิดกับผู้เรียน..." class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-nsPurple-500/20 focus:border-nsPurple-500"></textarea>
+</div>
+<!-- Evidence Link (Google Drive / Canva / Photos) -->
+<div>
+<label class="block text-sm font-semibold text-slate-700 mb-1.5">ลิงก์ร่องรอยหลักฐาน (Google Drive / Canva / ภาพกิจกรรม)</label>
+<div class="relative">
+<i data-lucide="link" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+<input type="url" id="taskLink" placeholder="https://drive.google.com/..." class="w-full pl-10 pr-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-nsPurple-500/20 focus:border-nsPurple-500">
+</div>
+</div>
+<!-- Submit Buttons -->
+<div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-2.5">
+<button type="button" onclick="closeTaskModal()" class="px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-100 rounded-xl transition">
+ยกเลิก
+</button>
+<button type="submit" class="px-6 py-2.5 bg-nsPurple-700 hover:bg-nsPurple-800 text-white text-sm font-semibold rounded-xl shadow-md transition">
+บันทึกข้อมูล
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- DELETE CONFIRMATION MODAL -->
+<div id="deleteModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+<div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 text-center">
+<div class="w-14 h-14 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-4">
+<i data-lucide="trash-2" class="w-7 h-7"></i>
+</div>
+<h3 class="text-lg font-bold text-slate-800">ยืนยันการลบข้อมูล?</h3>
+<p class="text-sm text-slate-500 mt-1.5">คุณต้องการลบรายการนี้ใช่หรือไม่ ข้อมูลที่ลบไปแล้วจะไม่สามารถกู้คืนได้</p>
+<div class="flex items-center justify-center gap-3 mt-6">
+<button onclick="closeDeleteModal()" class="flex-1 py-2.5 text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition">
+ยกเลิก
+</button>
+<button id="confirmDeleteBtn" class="flex-1 py-2.5 text-sm font-medium text-white bg-rose-600 hover:bg-rose-700 rounded-xl shadow-md shadow-rose-200 transition">
+ลบรายการ
+</button>
+</div>
+</div>
+</div>
+<!-- TIMETABLE SLOT MODAL (ดู/แก้ไขคาบสอน หรือ บันทึกแผน/หลังสอนด่วน) -->
+<div id="slotModal" class="hidden fixed inset-0 z-50 overflow-y-auto bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+<div class="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-purple-100 overflow-hidden">
+<div class="px-6 py-4 bg-gradient-to-r from-nsPurple-900 to-nsPurple-700 text-white flex items-center justify-between">
+<div>
+<span id="slotModalSub" class="text-[11px] font-semibold text-nsGold-400 uppercase tracking-wider">วันจันทร์ • คาบ 1 (08:35-09:30)</span>
+<h3 id="slotModalTitle" class="text-lg font-bold">จัดการคาบเรียน</h3>
+</div>
+<button onclick="closeSlotModal()" class="p-1.5 text-purple-200 hover:text-white rounded-xl">
+<i data-lucide="x" class="w-5 h-5"></i>
+</button>
+</div>
+<form onsubmit="saveTimetableSlot(event)" class="p-6 space-y-4">
+<input type="hidden" id="slotDayKey">
+<input type="hidden" id="slotPeriodNum">
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1">รหัสวิชา / กิจกรรม</label>
+<input type="text" id="slotCode" placeholder="เช่น ส23105 หรือ โฮมรูม" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold">
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1">ประเภทคาบเรียน</label>
+<select id="slotType" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+<option value="teach">📚 คาบสอนในตาราง</option>
+<option value="activity">🌱 กิจกรรม / โฮมรูม / PLC</option>
+<option value="free">☕ คาบว่าง / เตรียมการสอน</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1">ระดับชั้น / ห้อง</label>
+<input type="text" id="slotClass" placeholder="เช่น ม.3/9" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-700 mb-1">ห้องเรียน</label>
+<input type="text" id="slotRoom" placeholder="เช่น 233 หรือ S1/2" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+</div>
+</div>
+<div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
+<button type="button" onclick="createTaskFromSlot()" class="w-full py-2.5 bg-nsGold-400 hover:bg-nsGold-500 text-nsPurple-950 text-sm font-bold rounded-xl shadow-sm transition flex items-center justify-center gap-2">
+<i data-lucide="file-plus-2" class="w-4 h-4"></i>
+<span>บันทึกแผนการสอน / บันทึกหลังสอนในคาบนี้</span>
+</button>
+<div class="flex items-center justify-end gap-2 mt-1">
+<button type="button" onclick="closeSlotModal()" class="px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-xl">ปิด</button>
+<button type="submit" class="px-5 py-2 bg-nsPurple-700 hover:bg-nsPurple-800 text-white text-sm font-semibold rounded-xl">บันทึกตารางสอน</button>
+</div>
+</div>
+</form>
+</div>
+</div>
+<!-- TOAST NOTIFICATION -->
+<div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+<div class="bg-nsPurple-900 text-white px-4 py-3 rounded-2xl shadow-xl border border-nsGold-400/50 flex items-center gap-2.5 text-sm font-medium">
+<i data-lucide="check-circle" class="w-4 h-4 text-nsGold-400"></i>
+<span id="toastMessage">บันทึกข้อมูลเรียบร้อยแล้ว</span>
+</div>
+</div>
+
+  <footer id="footerContainer" class="footer-wave-bg text-white mt-8 relative overflow-hidden no-print gsite-hide"></footer>
+
+  <script src="assets/js/kms-core.js"></script>
+  <script>
+(function(){
+
+
+
+const THAI_MONTHS = [
+'มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน',
+'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'
+];
+const THAI_DAYS_FULL = [
+'อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'
+];
+const PA_DOMAINS = [
+{ id: 'domain1', title: 'ด้านที่ 1 การจัดการเรียนรู้', subtitle: 'สร้าง/พัฒนาหลักสูตร ออกแบบการเรียนรู้ สื่อ วัดผล และวิจัย', color: 'purple' },
+{ id: 'domain2', title: 'ด้านที่ 2 การส่งเสริมและสนับสนุนฯ', subtitle: 'ดูแลช่วยเหลือนักเรียน จัดทำข้อมูลสารสนเทศ และประสานผู้ปกครอง', color: 'emerald' },
+{ id: 'domain3', title: 'ด้านที่ 3 การพัฒนาตนเองและวิชาชีพ', subtitle: 'พัฒนาตนเองอย่างเป็นระบบ เข้าร่วมชุมชนแห่งการเรียนรู้ (PLC)', color: 'amber' }
+];
+const CATEGORIES = [
+{ id: 'lesson_plan', name: 'แผนการจัดการเรียนรู้', short: 'แผนการสอน', paDomain: 'domain1', target: 4, bg: 'bg-purple-50', text: 'text-purple-800', border: 'border-purple-200', bar: 'bg-purple-600' },
+{ id: 'supervision', name: 'นิเทศการสอน', short: 'นิเทศการสอน', paDomain: 'domain1', target: 2, bg: 'bg-indigo-50', text: 'text-indigo-800', border: 'border-indigo-200', bar: 'bg-indigo-600' },
+{ id: 'research', name: 'วิจัยในชั้นเรียน', short: 'วิจัยในชั้นเรียน', paDomain: 'domain1', target: 1, bg: 'bg-cyan-50', text: 'text-cyan-800', border: 'border-cyan-200', bar: 'bg-cyan-600' },
+{ id: 'media', name: 'สื่อการเรียนรู้', short: 'สื่อการเรียนรู้', paDomain: 'domain1', target: 2, bg: 'bg-sky-50', text: 'text-sky-800', border: 'border-sky-200', bar: 'bg-sky-600' },
+{ id: 'achievement', name: 'ผลงานนักเรียน', short: 'ผลงานนักเรียน', paDomain: 'domain1', target: 2, bg: 'bg-amber-50', text: 'text-amber-800', border: 'border-amber-200', bar: 'bg-amber-500' },
+{ id: 'pa', name: 'ข้อตกลงในการพัฒนางาน (PA)', short: 'PA', paDomain: 'domain3', target: 2, bg: 'bg-violet-50', text: 'text-violet-800', border: 'border-violet-200', bar: 'bg-violet-600' },
+{ id: 'student_care', name: 'ดูแลช่วยเหลือนักเรียน', short: 'ดูแลช่วยเหลือฯ', paDomain: 'domain2', target: 2, bg: 'bg-emerald-50', text: 'text-emerald-800', border: 'border-emerald-200', bar: 'bg-emerald-600' },
+{ id: 'tsar', name: 'รายงานการประเมินตนเอง (T-SAR)', short: 'T-SAR', paDomain: 'domain3', target: 1, bg: 'bg-teal-50', text: 'text-teal-800', border: 'border-teal-200', bar: 'bg-teal-600' },
+{ id: 'competency', name: 'กิจกรรมเสริมสร้างสมรรถนะ', short: 'เสริมสร้างสมรรถนะ', paDomain: 'domain1', target: 2, bg: 'bg-lime-50', text: 'text-lime-800', border: 'border-lime-200', bar: 'bg-lime-600' },
+{ id: 'characteristics', name: 'คุณลักษณะอันพึงประสงค์', short: 'คุณลักษณะฯ', paDomain: 'domain2', target: 2, bg: 'bg-yellow-50', text: 'text-yellow-800', border: 'border-yellow-200', bar: 'bg-yellow-500' },
+{ id: 'plc', name: 'ชุมชนแห่งการเรียนรู้ทางวิชาชีพ (PLC)', short: 'PLC', paDomain: 'domain3', target: 3, bg: 'bg-fuchsia-50', text: 'text-fuchsia-800', border: 'border-fuchsia-200', bar: 'bg-fuchsia-600' },
+{ id: 'curriculum', name: 'รายงานการใช้หลักสูตร', short: 'ใช้หลักสูตร', paDomain: 'domain1', target: 1, bg: 'bg-blue-50', text: 'text-blue-800', border: 'border-blue-200', bar: 'bg-blue-600' },
+{ id: 'other_duty', name: 'งานพิเศษ / หน้าที่อื่นที่ได้รับมอบหมาย', short: 'งานพิเศษอื่นๆ', paDomain: 'domain2', target: 2, bg: 'bg-rose-50', text: 'text-rose-800', border: 'border-rose-200', bar: 'bg-rose-500' }
+];
+function handleLogoError(imgEl) {
+const svgFallback = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="w-full h-full"><rect width="100" height="100" rx="20" fill="#4C1D95"/><path d="M50 18 L78 42 H22 Z" fill="#FBBF24"/><rect x="30" y="44" width="8" height="28" fill="#FFFFFF"/><rect x="46" y="44" width="8" height="28" fill="#FFFFFF"/><rect x="62" y="44" width="8" height="28" fill="#FFFFFF"/><rect x="22" y="74" width="56" height="8" rx="3" fill="#FBBF24"/></svg>`;
+imgEl.onerror = null;
+imgEl.src = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svgFallback);
+}
+function applySavedLogo() {
+try {
+const savedLogo = localStorage.getItem('ns_school_custom_logo');
+if (savedLogo) {
+document.querySelectorAll('.school-logo-img').forEach(img => {
+img.src = savedLogo;
+});
+}
+} catch (e) {
+console.error('Error applying saved logo:', e);
+}
+}
+
+
+
+const STORAGE_KEY = 'ns_school_patchara_tasks_v2';
+const PROFILE_KEY = 'ns_school_patchara_profile_v2';
+const TIMETABLE_KEY = 'ns_school_patchara_timetable_2569_2';
+const PERIOD_TIMES = [
+{ num: 0, time: '07:40-08:35' },
+{ num: 1, time: '08:35-09:30' },
+{ num: 2, time: '09:30-10:25' },
+{ num: 3, time: '10:25-11:20' },
+{ num: 4, time: '11:20-12:15' },
+{ num: 5, time: '12:15-13:10' },
+{ num: 6, time: '13:10-14:05' },
+{ num: 7, time: '14:05-15:00' },
+{ num: 8, time: '15:00-15:55' }
+];
+const WEEKDAYS_CONFIG = [
+{ key: 'mon', dayIndex: 1, label: 'จันทร์', badgeColor: 'bg-yellow-100 text-yellow-900 border-yellow-300' },
+{ key: 'tue', dayIndex: 2, label: 'อังคาร', badgeColor: 'bg-pink-100 text-pink-900 border-pink-300' },
+{ key: 'wed', dayIndex: 3, label: 'พุธ', badgeColor: 'bg-emerald-100 text-emerald-900 border-emerald-300' },
+{ key: 'thu', dayIndex: 4, label: 'พฤหัสบดี', badgeColor: 'bg-orange-100 text-orange-900 border-orange-300' },
+{ key: 'fri', dayIndex: 5, label: 'ศุกร์', badgeColor: 'bg-sky-100 text-sky-900 border-sky-300' }
+];
+function getDefaultTimetable2569() {
+return {
+mon: {
+1: { code: 'ส23105', className: 'ม.3/9', room: '233', type: 'teach', defaultCat: 'lesson_plan' },
+3: { code: 'ส23105', className: 'ม.3/7', room: '231', type: 'teach', defaultCat: 'lesson_plan' },
+4: { code: 'ส23105', className: 'ม.3/10', room: '234', type: 'teach', defaultCat: 'lesson_plan' },
+6: { code: 'ส23105', className: 'ม.3/6', room: '932', type: 'teach', defaultCat: 'lesson_plan' }
+},
+tue: {
+0: { code: 'ส20232', className: '', room: '', type: 'teach', defaultCat: 'lesson_plan' },
+1: { code: 'ส22107', className: 'ม.2/1', room: '831', type: 'teach', defaultCat: 'lesson_plan' },
+5: { code: 'ส22107', className: 'ม.2/4', room: '838', type: 'teach', defaultCat: 'lesson_plan' },
+6: { code: 'ส22107', className: 'ม.2/2', room: '832', type: 'teach', defaultCat: 'lesson_plan' },
+7: { code: 'ชุมนุม', className: '', room: '', type: 'activity', defaultCat: 'competency' }
+},
+wed: {
+2: { code: 'ส22107', className: 'ม.2/9', room: 'S1/2', type: 'teach', defaultCat: 'lesson_plan' },
+3: { code: 'ส22107', className: 'ม.2/8', room: 'S1/1', type: 'teach', defaultCat: 'lesson_plan' },
+7: { code: 'ส22107', className: 'ม.2/11', room: '1022', type: 'teach', defaultCat: 'lesson_plan' },
+8: { code: 'ลูกเสือ ม.2', className: '', room: '', type: 'activity', defaultCat: 'characteristics' }
+},
+thu: {
+0: { code: 'โฮมรูม', className: '', room: '', type: 'activity', defaultCat: 'student_care' },
+1: { code: 'ส22107', className: 'ม.2/7', room: '332', type: 'teach', defaultCat: 'lesson_plan' },
+3: { code: 'ส23105', className: 'ม.3/8', room: '232', type: 'teach', defaultCat: 'lesson_plan' },
+6: { code: 'ส22107', className: 'ม.2/5', room: '839', type: 'teach', defaultCat: 'lesson_plan' }
+},
+fri: {
+2: { code: 'ส22107', className: 'ม.2/3', room: '833', type: 'teach', defaultCat: 'lesson_plan' },
+3: { code: 'ส22107', className: 'ม.2/6', room: '834', type: 'teach', defaultCat: 'lesson_plan' },
+5: { code: 'ประชุม สังคมฯ', className: '', room: '', type: 'activity', defaultCat: 'plc' },
+6: { code: 'ส22107', className: 'ม.2/10', room: '1021', type: 'teach', defaultCat: 'lesson_plan' },
+7: { code: 'ส22107', className: 'ม.2/12', room: '1023', type: 'teach', defaultCat: 'lesson_plan' }
+}
+};
+}
+let timetableData = getDefaultTimetable2569();
+let teacherProfile = {
+name: 'นางสาวพัชรา ทาเอื้อ',
+position: 'ตำแหน่ง ครู',
+year: 'ภาคเรียนที่ 2 ปีการศึกษา 2569',
+department: 'กลุ่มสาระการเรียนรู้สังคมศึกษา ศาสนา และวัฒนธรรม (17 คาบ/สัปดาห์)'
+};
+let tasks = [];
+let currentDate = new Date();
+let currentYear = currentDate.getFullYear();
+let currentMonth = currentDate.getMonth();
+let selectedDateStr = formatDateISO(currentDate);
+let activeCategoryFilter = 'all';
+let currentView = 'timetable';
+function formatDateISO(dateObj) {
+const y = dateObj.getFullYear();
+const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+const d = String(dateObj.getDate()).padStart(2, '0');
+return `${y}-${m}-${d}`;
+}
+function formatThaiDate(dateStr) {
+const [y, m, d] = dateStr.split('-').map(Number);
+const dateObj = new Date(y, m - 1, d);
+const dayName = THAI_DAYS_FULL[dateObj.getDay()];
+const thaiYear = y + 543;
+return `วัน${dayName}ที่ ${d} ${THAI_MONTHS[m - 1]} ${thaiYear}`;
+}
+function getSampleData() {
+const y = currentDate.getFullYear();
+const m = String(currentDate.getMonth() + 1).padStart(2, '0');
+const todayD = String(currentDate.getDate()).padStart(2, '0');
+return [
+{
+id: 'ns-1',
+category: 'lesson_plan',
+paDomain: 'domain1',
+tsarStd: 'มาตรฐานที่ 3 กระบวนการจัดการเรียนการสอนฯ',
+title: 'แผนการจัดการเรียนรู้เชิงรุก (Active Learning) รายวิชา ส22107',
+date: `${y}-${m}-${todayD}`,
+time: '08:35 - 09:30 (คาบ 1)',
+subject: 'ส22107 สังคมศึกษา ม.2/1 (ห้อง 831)',
+status: 'completed',
+notes: 'จัดกิจกรรมวิเคราะห์สถานการณ์ทางสังคมและภูมิศาสตร์ นักเรียนร้อยละ 88 ผ่านเกณฑ์การประเมิน',
+link: 'https://drive.google.com'
+},
+{
+id: 'ns-2',
+category: 'plc',
+paDomain: 'domain3',
+tsarStd: 'มาตรฐานที่ 3 กระบวนการจัดการเรียนการสอนฯ',
+title: 'ประชุมกลุ่ม PLC กลุ่มสาระฯ สังคมศึกษา ศาสนา และวัฒนธรรม',
+date: `${y}-${m}-${todayD}`,
+time: '12:15 - 13:10 (คาบ 5)',
+subject: 'กลุ่มสาระฯ สังคมศึกษา ศาสนา และวัฒนธรรม',
+status: 'in_progress',
+notes: 'ร่วมออกแบบกิจกรรมการเรียนรู้เพื่อยกระดับผลสัมฤทธิ์ทางการเรียนวิชา ส22107 และ ส23105',
+link: 'https://drive.google.com'
+},
+{
+id: 'ns-3',
+category: 'supervision',
+paDomain: 'domain1',
+tsarStd: 'มาตรฐานที่ 2 กระบวนการบริหารและการจัดการ',
+title: 'รับการนิเทศการสอนภายใน ภาคเรียนที่ 2 ปีการศึกษา 2569',
+date: `${y}-${m}-04`,
+time: '10:25 - 11:20 (คาบ 3)',
+subject: 'ส23105 สังคมศึกษา ม.3/7 (ห้อง 231)',
+status: 'completed',
+notes: 'หัวหน้ากลุ่มสาระฯ สังคมศึกษาและฝ่ายวิชาการร่วมสังเกตการสอน ให้ข้อเสนอแนะเชิงสร้างสรรค์',
+link: 'https://drive.google.com'
+},
+{
+id: 'ns-4',
+category: 'research',
+paDomain: 'domain1',
+tsarStd: 'มาตรฐานที่ 1 คุณภาพของผู้เรียน',
+title: 'วิจัยในชั้นเรียน: การพัฒนาทักษะการคิดวิเคราะห์โดยใช้แผนผังมโนทัศน์ดิจิทัล',
+date: `${y}-${m}-09`,
+time: '13:10 - 14:05 (คาบ 6)',
+subject: 'ส23105 นักเรียนชั้น ม.3/6 (ห้อง 932)',
+status: 'completed',
+notes: 'วิเคราะห์ผลคะแนนทดสอบก่อนเรียนและหลังเรียน พบว่าค่าดัชนีประสิทธิผล (E.I.) เป็นไปตามเกณฑ์',
+link: 'https://drive.google.com'
+},
+{
+id: 'ns-5',
+category: 'media',
+paDomain: 'domain1',
+tsarStd: 'มาตรฐานที่ 3 กระบวนการจัดการเรียนการสอนฯ',
+title: 'พัฒนาสื่อการเรียนรู้ Interactive และแบบทดสอบออนไลน์ วิชา ส22107',
+date: `${y}-${m}-11`,
+time: '14:05 - 15:00 (คาบ 7)',
+subject: 'ส22107 สังคมศึกษา ม.2/11 (ห้อง 1022)',
+status: 'completed',
+notes: 'เผยแพร่สื่อผ่าน Google Classroom ให้นักเรียนโรงเรียนนครสวรรค์ทบทวนบทเรียนได้ทุกที่',
+link: 'https://www.canva.com'
+},
+{
+id: 'ns-6',
+category: 'student_care',
+paDomain: 'domain2',
+tsarStd: 'มาตรฐานที่ 1 คุณภาพของผู้เรียน',
+title: 'กิจกรรมโฮมรูม คัดกรองนักเรียน (SDQ) และติดตามการมาเรียน',
+date: `${y}-${m}-12`,
+time: '07:40 - 08:35 (คาบ 0 วันพฤหัสบดี)',
+subject: 'นักเรียนในที่ปรึกษา โรงเรียนนครสวรรค์',
+status: 'completed',
+notes: 'บันทึกข้อมูลระบบดูแลช่วยเหลือนักเรียนและประสานผู้ปกครองครบ 100%',
+link: ''
+},
+{
+id: 'ns-7',
+category: 'pa',
+paDomain: 'domain3',
+tsarStd: 'มาตรฐานที่ 3 กระบวนการจัดการเรียนการสอนฯ',
+title: 'จัดทำแฟ้มร่องรอยหลักฐานประเด็นท้าทายตามข้อตกลง PA',
+date: `${y}-${m}-17`,
+time: '15:00 - 15:55',
+subject: 'ประเด็นท้าทายด้านการจัดการเรียนรู้สังคมศึกษา',
+status: 'in_progress',
+notes: 'รวบรวมแผนการจัดการเรียนรู้ คลิปวิดีโอการสอน และผลงานผู้เรียนตามตัวชี้วัด PA',
+link: 'https://drive.google.com'
+},
+{
+id: 'ns-8',
+category: 'achievement',
+paDomain: 'domain1',
+tsarStd: 'มาตรฐานที่ 1 คุณภาพของผู้เรียน',
+title: 'ฝึกซ้อมและนำนักเรียนแข่งขันทักษะทางวิชาการ กลุ่มสาระฯ สังคมศึกษา',
+date: `${y}-${m}-19`,
+time: '09:00 - 15:30',
+subject: 'ตัวแทนนักเรียนโรงเรียนนครสวรรค์',
+status: 'completed',
+notes: 'นักเรียนได้รับรางวัลระดับเหรียญทอง เป็นตัวแทนเข้าแข่งขันระดับภาค',
+link: 'https://drive.google.com'
+},
+{
+id: 'ns-9',
+category: 'competency',
+paDomain: 'domain1',
+tsarStd: 'มาตรฐานที่ 1 คุณภาพของผู้เรียน',
+title: 'กิจกรรมชุมนุมเสริมสร้างสมรรถนะสำคัญของผู้เรียน 5 ด้าน',
+date: `${y}-${m}-17`,
+time: '14:05 - 15:00 (คาบ 7 วันอังคาร)',
+subject: 'กิจกรรมชุมนุม ภาคเรียนที่ 2/2569',
+status: 'completed',
+notes: 'มุ่งเน้นสมรรถนะความสามารถในการคิด การสื่อสาร และการทำงานร่วมกับผู้อื่น',
+link: ''
+},
+{
+id: 'ns-10',
+category: 'characteristics',
+paDomain: 'domain2',
+tsarStd: 'มาตรฐานที่ 1 คุณภาพของผู้เรียน',
+title: 'กิจกรรมลูกเสือ ม.2 และประเมินคุณลักษณะอันพึงประสงค์ 8 ประการ',
+date: `${y}-${m}-25`,
+time: '15:00 - 15:55 (คาบ 8 วันพุธ)',
+subject: 'ลูกเสือ-เนตรนารี ชั้น ม.2',
+status: 'pending',
+notes: 'ส่งเสริมความมีวินัย จิตสาธารณะ และความรักชาติ ศาสน์ กษัตริย์',
+link: ''
+},
+{
+id: 'ns-11',
+category: 'curriculum',
+paDomain: 'domain1',
+tsarStd: 'มาตรฐานที่ 2 กระบวนการบริหารและการจัดการ',
+title: 'รายงานผลการใช้หลักสูตรสถานศึกษา รายวิชา ส22107 และ ส23105',
+date: `${y}-${m}-27`,
+time: '15:00 - 15:55',
+subject: 'กลุ่มสาระฯ สังคมศึกษา ศาสนา และวัฒนธรรม',
+status: 'pending',
+notes: 'สรุปผลการนำหลักสูตรไปใช้ ปัญหา อุปสรรค และข้อเสนอแนะเพื่อปรับปรุง',
+link: ''
+},
+{
+id: 'ns-12',
+category: 'tsar',
+paDomain: 'domain3',
+tsarStd: 'มาตรฐานที่ 1 คุณภาพของผู้เรียน',
+title: 'จัดทำรายงานการประเมินตนเองของครูผู้สอน (T-SAR) ประจำปีการศึกษา 2569',
+date: `${y}-${m}-28`,
+time: '15:00 - 15:55',
+subject: 'งานประกันคุณภาพภายในสถานศึกษา',
+status: 'pending',
+notes: 'รวบรวมข้อมูลสถิติผลสัมฤทธิ์ทางการเรียนและผลการปฏิบัติงานรายบุคคล (17 คาบ/สัปดาห์)',
+link: ''
+},
+{
+id: 'ns-13',
+category: 'other_duty',
+paDomain: 'domain2',
+tsarStd: 'มาตรฐานที่ 2 กระบวนการบริหารและการจัดการ',
+title: 'ปฏิบัติหน้าที่ครูเวรประจำวันและงานประกันคุณภาพการศึกษา',
+date: `${y}-${m}-30`,
+time: '07:15 - 16:30',
+subject: 'งานบริหารทั่วไป โรงเรียนนครสวรรค์',
+status: 'pending',
+notes: 'ดูแลความเรียบร้อยของนักเรียนบริเวณประตูโรงเรียนและจัดเก็บเอกสารประกันคุณภาพ',
+link: ''
+}
+];
+}
+function loadData() {
+try {
+const storedProfile = localStorage.getItem(PROFILE_KEY);
+if (storedProfile) {
+teacherProfile = JSON.parse(storedProfile);
+}
+updateProfileUI();
+const storedTimetable = localStorage.getItem(TIMETABLE_KEY);
+if (storedTimetable) {
+timetableData = JSON.parse(storedTimetable);
+} else {
+timetableData = getDefaultTimetable2569();
+localStorage.setItem(TIMETABLE_KEY, JSON.stringify(timetableData));
+}
+const storedTasks = localStorage.getItem(STORAGE_KEY);
+if (storedTasks) {
+tasks = JSON.parse(storedTasks);
+} else {
+tasks = getSampleData();
+saveToStorage();
+}
+} catch (e) {
+console.error('Error loading data:', e);
+tasks = getSampleData();
+}
+}
+function saveToStorage() {
+try {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+const badge = document.getElementById('autoSaveBadge');
+if (badge) {
+badge.classList.add('ring-1', 'ring-emerald-300');
+setTimeout(() => badge.classList.remove('ring-1', 'ring-emerald-300'), 1000);
+}
+} catch (e) {
+console.error('Error saving tasks:', e);
+}
+}
+function resetSampleData() {
+tasks = getSampleData();
+saveToStorage();
+renderCategoryFilterBar();
+renderAll();
+showToast('โหลดข้อมูลตัวอย่างครบทั้ง 13 ด้านเรียบร้อยแล้ว');
+}
+
+
+
+function updateProfileUI() {
+if (!document.getElementById('displayTeacherName')) return;
+document.getElementById('displayTeacherName').textContent = teacherProfile.name;
+document.getElementById('displayTeacherPosition').textContent = teacherProfile.position;
+document.getElementById('displayAcademicYear').textContent = teacherProfile.year;
+document.getElementById('displayDepartment').textContent = teacherProfile.department;
+const printMeta = document.getElementById('printProfileMeta');
+if (printMeta) {
+printMeta.textContent = `ผู้รายงาน: ${teacherProfile.name} | ${teacherProfile.position} | ${teacherProfile.department} | ${teacherProfile.year}`;
+}
+const sigName = document.getElementById('sigTeacherName');
+const sigPos = document.getElementById('sigTeacherPos');
+if (sigName) sigName.textContent = teacherProfile.name;
+if (sigPos) sigPos.textContent = teacherProfile.position.replace('ตำแหน่ง ', '');
+}
+function openProfileModal() {
+document.getElementById('profName').value = teacherProfile.name;
+document.getElementById('profPosition').value = teacherProfile.position;
+document.getElementById('profYear').value = teacherProfile.year;
+document.getElementById('profDept').value = teacherProfile.department;
+document.getElementById('profileModal').classList.remove('hidden');
+lucide.createIcons();
+}
+function closeProfileModal() {
+document.getElementById('profileModal').classList.add('hidden');
+}
+function saveProfile(e) {
+e.preventDefault();
+teacherProfile.name = document.getElementById('profName').value.trim();
+teacherProfile.position = document.getElementById('profPosition').value.trim();
+teacherProfile.year = document.getElementById('profYear').value.trim();
+teacherProfile.department = document.getElementById('profDept').value.trim();
+localStorage.setItem(PROFILE_KEY, JSON.stringify(teacherProfile));
+updateProfileUI();
+closeProfileModal();
+showToast('บันทึกข้อมูลครูเรียบร้อยแล้ว');
+}
+function previewAndSaveLogo(event) {
+const file = event.target.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = function(e) {
+const dataUrl = e.target.result;
+localStorage.setItem('ns_school_custom_logo', dataUrl);
+document.querySelectorAll('.school-logo-img').forEach(img => {
+img.src = dataUrl;
+});
+showToast('อัปเดตตราโรงเรียนเรียบร้อยแล้ว');
+};
+reader.readAsDataURL(file);
+}
+
+
+
+function initUI() {
+applySavedLogo();
+loadData();
+renderCategoryFilterBar();
+populateCategoryDropdown();
+renderAll();
+lucide.createIcons();
+}
+function renderAll() {
+updateStats();
+renderCalendar();
+renderTimetableMatrix();
+renderSelectedDayTimetable();
+renderSelectedDayTasks();
+renderAgendaList();
+renderDashboard();
+lucide.createIcons();
+}
+function getCategoryById(catId) {
+return CATEGORIES.find(c => c.id === catId) || CATEGORIES[0];
+}
+function getFilteredTasks() {
+const searchTerm = document.getElementById('searchInput').value.toLowerCase().trim();
+const statusEl = document.getElementById('statusFilter');
+const statusVal = statusEl ? statusEl.value : 'all';
+return tasks.filter(task => {
+const matchCat = activeCategoryFilter === 'all' || task.category === activeCategoryFilter;
+const matchStatus = statusVal === 'all' || task.status === statusVal;
+const matchSearch = !searchTerm ||
+task.title.toLowerCase().includes(searchTerm) ||
+(task.subject && task.subject.toLowerCase().includes(searchTerm)) ||
+(task.notes && task.notes.toLowerCase().includes(searchTerm)) ||
+(task.tsarStd && task.tsarStd.toLowerCase().includes(searchTerm));
+return matchCat && matchStatus && matchSearch;
+});
+}
+function updateStats() {
+const total = tasks.length;
+const completed = tasks.filter(t => t.status === 'completed').length;
+const evidenceCount = tasks.filter(t => t.link && t.link.trim() !== '').length;
+const pendingOrProgress = tasks.filter(t => t.status !== 'completed').length;
+const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+if (!document.getElementById('statTotal')) return;
+document.getElementById('statTotal').textContent = total;
+document.getElementById('statCompleted').textContent = completed;
+document.getElementById('statPercent').textContent = `${percent}%`;
+document.getElementById('statEvidence').textContent = evidenceCount;
+document.getElementById('statPending').textContent = pendingOrProgress;
+}
+function renderCategoryFilterBar() {
+const container = document.getElementById('categoryFilterBar');
+if (!container) return;
+let html = `
+<button onclick="setCategoryFilter('all')" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition flex items-center gap-1.5 border ${activeCategoryFilter === 'all' ? 'bg-nsPurple-800 text-white border-nsPurple-800 shadow-sm' : 'bg-white text-slate-600 border-slate-200 hover:bg-purple-50'}">
+<span>ทั้งหมด (${tasks.length})</span>
+</button>
+`;
+CATEGORIES.forEach(cat => {
+const count = tasks.filter(t => t.category === cat.id).length;
+const isActive = activeCategoryFilter === cat.id;
+html += `
+<button onclick="setCategoryFilter('${cat.id}')" class="px-2.5 py-1.5 rounded-xl text-xs font-medium transition flex items-center gap-1.5 border ${isActive ? `${cat.bg} ${cat.text} ${cat.border} ring-2 ring-offset-1 ring-nsPurple-400 font-semibold` : 'bg-white text-slate-600 border-slate-200 hover:bg-purple-50/50'}">
+<span>${cat.short}</span>
+<span class="px-1.5 py-0.2 rounded-full text-[10px] ${isActive ? 'bg-white/90 font-bold' : 'bg-slate-100 text-slate-500'}">${count}</span>
+</button>
+`;
+});
+container.innerHTML = html;
+const resetBtn = document.getElementById('resetCatBtn');
+if (activeCategoryFilter !== 'all') {
+resetBtn.classList.remove('hidden');
+} else {
+resetBtn.classList.add('hidden');
+}
+}
+function setCategoryFilter(catId) {
+activeCategoryFilter = catId;
+renderCategoryFilterBar();
+renderAll();
+}
+function resetCategoryFilter() {
+setCategoryFilter('all');
+}
+function applyFilters() {
+renderAll();
+}
+function populateCategoryDropdown() {
+const select = document.getElementById('taskCategory');
+select.innerHTML = CATEGORIES.map(cat =>
+`<option value="${cat.id}">${cat.name}</option>`
+).join('');
+}
+function autoSelectPaDomain() {
+const catId = document.getElementById('taskCategory').value;
+const cat = getCategoryById(catId);
+if (cat && cat.paDomain) {
+if (document.getElementById('taskPaDomain')) document.getElementById('taskPaDomain').value = cat.paDomain;
+}
+}
+
+
+
+function getDayKeyFromDateStr(dateStr) {
+const [y, m, d] = dateStr.split('-').map(Number);
+const dayIdx = new Date(y, m - 1, d).getDay();
+const map = { 1: 'mon', 2: 'tue', 3: 'wed', 4: 'thu', 5: 'fri' };
+return map[dayIdx] || null;
+}
+function getSlotsForDate(dateStr) {
+const dayKey = getDayKeyFromDateStr(dateStr);
+if (!dayKey || !timetableData[dayKey]) return [];
+const dayObj = timetableData[dayKey];
+const slots = [];
+PERIOD_TIMES.forEach(p => {
+if (dayObj[p.num] && dayObj[p.num].code && dayObj[p.num].type !== 'free') {
+slots.push({
+period: p.num,
+time: p.time,
+...dayObj[p.num]
+});
+}
+});
+return slots;
+}
+function renderCalendar() {
+const thaiYear = currentYear + 543;
+document.getElementById('currentMonthYear').textContent = `${THAI_MONTHS[currentMonth]} ${thaiYear}`;
+const firstDayOfMonth = new Date(currentYear, currentMonth, 1).getDay();
+const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+const daysInPrevMonth = new Date(currentYear, currentMonth, 0).getDate();
+const filteredTasks = getFilteredTasks();
+const todayStr = formatDateISO(new Date());
+let gridHtml = '';
+
+for (let i = firstDayOfMonth - 1; i >= 0; i--) {
+const dayNum = daysInPrevMonth - i;
+gridHtml += `
+<div class="bg-slate-50/70 p-1.5 sm:p-2 min-h-[95px] sm:min-h-[118px] text-slate-300 select-none">
+<span class="text-xs font-medium">${dayNum}</span>
+</div>
+`;
+}
+
+for (let day = 1; day <= daysInMonth; day++) {
+const dateStr = `${currentYear}-${String(currentMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+const dayTasks = filteredTasks.filter(t => t.date === dateStr);
+const daySlots = getSlotsForDate(dateStr);
+const isToday = dateStr === todayStr;
+const isSelected = dateStr === selectedDateStr;
+let cellClasses = 'bg-white hover:bg-purple-50/40 transition cursor-pointer p-1.5 sm:p-2 min-h-[95px] sm:min-h-[118px] flex flex-col justify-between relative group ';
+if (isSelected) {
+cellClasses += 'ring-2 ring-inset ring-nsPurple-600 bg-purple-50/30 ';
+}
+let dayBadgeClasses = 'w-6 h-6 sm:w-7 sm:h-7 flex items-center justify-center rounded-full text-xs sm:text-sm font-bold ';
+if (isToday) {
+dayBadgeClasses += 'bg-nsPurple-700 text-white shadow-sm ring-2 ring-nsGold-400 ';
+} else if (isSelected) {
+dayBadgeClasses += 'text-nsPurple-800 bg-purple-100 ';
+} else {
+dayBadgeClasses += 'text-slate-700 ';
+}
+
+let timetableBadgeHtml = '';
+if (daySlots.length > 0) {
+const teachSlots = daySlots.filter(s => s.type === 'teach');
+const subjectCodes = [...new Set(teachSlots.map(s => s.code))].join(',');
+timetableBadgeHtml = `
+<div class="mt-1 px-1.5 py-0.5 rounded-md bg-nsPurple-900/5 border border-nsPurple-200/80 text-[10px] font-semibold text-nsPurple-900 flex items-center justify-between gap-1 truncate" title="ตารางสอนประจำวัน ${daySlots.length} คาบ">
+<span class="truncate">🗓️ ${teachSlots.length > 0 ? `${teachSlots.length} คาบ (${subjectCodes})` : daySlots[0].code}</span>
+</div>
+`;
+}
+let eventsHtml = '<div class="mt-1 space-y-1 overflow-hidden">';
+const maxVisible = daySlots.length > 0 ? 1 : 2;
+dayTasks.slice(0, maxVisible).forEach(task => {
+const cat = getCategoryById(task.category);
+const isDone = task.status === 'completed';
+eventsHtml += `
+<div class="px-1.5 py-0.5 rounded-md text-[10px] sm:text-[11px] font-medium truncate flex items-center gap-1 border ${cat.bg} ${cat.text} ${cat.border} ${isDone ? 'opacity-65 line-through' : ''}" title="${task.title}">
+<span class="truncate">${task.title}</span>
+</div>
+`;
+});
+if (dayTasks.length > maxVisible) {
+eventsHtml += `
+<div class="text-[10px] font-bold text-nsPurple-700 pl-1">
++ อีก ${dayTasks.length - maxVisible} รายการ
+</div>
+`;
+}
+eventsHtml += '</div>';
+gridHtml += `
+<div onclick="selectDate('${dateStr}')" class="${cellClasses}">
+<div>
+<div class="flex items-center justify-between">
+<span class="${dayBadgeClasses}">${day}</span>
+<button onclick="event.stopPropagation(); openTaskModal('${dateStr}')" class="opacity-0 group-hover:opacity-100 p-1 text-slate-400 hover:text-nsPurple-700 rounded-lg transition" title="เพิ่มงานวันนี้">
+<i data-lucide="plus" class="w-3.5 h-3.5"></i>
+</button>
+</div>
+${timetableBadgeHtml}
+</div>
+${eventsHtml}
+</div>
+`;
+}
+
+const totalCells = firstDayOfMonth + daysInMonth;
+const remainingCells = totalCells <= 35 ? 35 - totalCells : 42 - totalCells;
+for (let i = 1; i <= remainingCells; i++) {
+gridHtml += `
+<div class="bg-slate-50/70 p-1.5 sm:p-2 min-h-[95px] sm:min-h-[118px] text-slate-300 select-none">
+<span class="text-xs font-medium">${i}</span>
+</div>
+`;
+}
+document.getElementById('calendarGrid').innerHTML = gridHtml;
+}
+function changeMonth(delta) {
+currentMonth += delta;
+if (currentMonth > 11) {
+currentMonth = 0;
+currentYear++;
+} else if (currentMonth < 0) {
+currentMonth = 11;
+currentYear--;
+}
+renderCalendar();
+lucide.createIcons();
+}
+function goToToday() {
+const now = new Date();
+currentYear = now.getFullYear();
+currentMonth = now.getMonth();
+selectedDateStr = formatDateISO(now);
+renderCalendar();
+renderSelectedDayTasks();
+lucide.createIcons();
+}
+function selectDate(dateStr) {
+selectedDateStr = dateStr;
+renderCalendar();
+renderSelectedDayTimetable();
+renderSelectedDayTasks();
+lucide.createIcons();
+}
+
+
+
+function getSlotStyle(slot) {
+if (!slot || !slot.code || slot.type === 'free') {
+return 'bg-slate-50/50 hover:bg-purple-50/60 text-slate-300';
+}
+if (slot.type === 'activity') {
+return 'bg-emerald-50/90 hover:bg-emerald-100/80 text-emerald-950 border-emerald-200';
+}
+if (slot.code.includes('23105')) {
+return 'bg-purple-50 hover:bg-purple-100/80 text-nsPurple-950 border-purple-200';
+}
+if (slot.code.includes('22107')) {
+return 'bg-indigo-50 hover:bg-indigo-100/80 text-indigo-950 border-indigo-200';
+}
+return 'bg-amber-50 hover:bg-amber-100/80 text-amber-950 border-amber-200';
+}
+function renderTimetableMatrix() {
+const tbody = document.getElementById('timetableMatrixBody');
+if (!tbody) return;
+tbody.innerHTML = WEEKDAYS_CONFIG.map(day => {
+const daySlots = timetableData[day.key] || {};
+let cellsHtml = `
+<td class="px-1 py-1 border border-purple-100 font-bold bg-purple-50/40">
+<span class="inline-block px-2.5 py-1 rounded-lg border text-xs font-bold ${day.badgeColor}">${day.label}</span>
+</td>
+`;
+PERIOD_TIMES.forEach(p => {
+const slot = daySlots[p.num];
+const styleClass = getSlotStyle(slot);
+if (slot && slot.code && slot.type !== 'free') {
+cellsHtml += `
+<td onclick="openSlotModal('${day.key}', ${p.num})" class="px-1 py-1 border border-purple-100 cursor-pointer transition group relative ${styleClass}">
+<div class="font-bold text-[10px] sm:text-xs leading-tight break-words">${slot.code}</div>
+${slot.className ? `<div class="text-[9px] sm:text-[10px] font-medium mt-0.5 opacity-90 break-words">${slot.className}</div>` : ''}
+${slot.room ? `<div class="inline-block mt-0.5 px-1 py-0.5 rounded bg-white/80 text-[9px] font-bold shadow-2xs break-words">${slot.room}</div>` : ''}
+<span class="opacity-0 group-hover:opacity-100 absolute top-1 right-1 text-[10px] bg-white/90 px-1 rounded shadow text-nsPurple-800 font-bold">+</span>
+</td>
+`;
+} else {
+cellsHtml += `
+<td onclick="openSlotModal('${day.key}', ${p.num})" class="px-1 py-1 border border-purple-100 cursor-pointer transition group ${styleClass}">
+<span class="opacity-0 group-hover:opacity-100 text-[11px] font-medium text-nsPurple-600">+ เพิ่มคาบ</span>
+</td>
+`;
+}
+});
+return `<tr>${cellsHtml}</tr>`;
+}).join('');
+}
+function renderSelectedDayTimetable() {
+const container = document.getElementById('selectedDayTimetableSection');
+if (!container) return;
+const slots = getSlotsForDate(selectedDateStr);
+if (slots.length === 0) {
+container.innerHTML = `
+<div class="flex items-center justify-between text-xs text-slate-500 bg-slate-50 px-3 py-2 rounded-xl border border-slate-100">
+<span class="flex items-center gap-1.5"><i data-lucide="coffee" class="w-3.5 h-3.5 text-slate-400"></i> วันหยุดเสาร์-อาทิตย์ (ไม่มีคาบสอนในตาราง)</span>
+<button onclick="switchView('timetable')" class="text-nsPurple-700 font-semibold hover:underline">ดูตารางสอน</button>
+</div>
+`;
+return;
+}
+const slotsHtml = slots.map(s => {
+const isTeach = s.type === 'teach';
+return `
+<div class="flex items-center justify-between gap-2 p-2 rounded-xl border ${isTeach ? 'bg-purple-50/70 border-purple-200/80' : 'bg-emerald-50/70 border-emerald-200/80'}">
+<div class="min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="px-1.5 py-0.5 rounded bg-nsPurple-800 text-white text-[10px] font-bold">คาบ ${s.period}</span>
+<span class="text-[11px] text-slate-500 font-medium">${s.time}</span>
+</div>
+<p class="text-xs font-bold text-slate-800 mt-1 truncate">
+${s.code} ${s.className ? `• ${s.className}` : ''} ${s.room ? `(ห้อง ${s.room})` : ''}
+</p>
+</div>
+<button onclick="quickLogFromDailySlot('${selectedDateStr}', ${s.period})" class="shrink-0 px-2.5 py-1.5 bg-white hover:bg-nsPurple-700 text-nsPurple-800 hover:text-white border border-purple-200 rounded-lg text-[11px] font-semibold shadow-2xs transition flex items-center gap-1" title="บันทึกแผนการสอน/หลังสอนคาบนี้">
+<i data-lucide="file-plus" class="w-3 h-3"></i> บันทึกแผน
+</button>
+</div>
+`;
+}).join('');
+container.innerHTML = `
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-bold text-nsPurple-900 flex items-center gap-1.5">
+<i data-lucide="clock" class="w-3.5 h-3.5 text-nsPurple-700"></i>
+ตารางสอนประจำวันนี้ (${slots.length} คาบ)
+</span>
+<button onclick="switchView('timetable')" class="text-[11px] font-semibold text-nsPurple-700 hover:underline">ตารางเต็ม</button>
+</div>
+<div class="space-y-2 max-h-[220px] overflow-y-auto pr-0.5">
+${slotsHtml}
+</div>
+`;
+}
+function quickLogFromDailySlot(dateStr, periodNum) {
+const dayKey = getDayKeyFromDateStr(dateStr);
+if (!dayKey) return;
+const slot = (timetableData[dayKey] || {})[periodNum];
+const periodInfo = PERIOD_TIMES.find(p => p.num === periodNum);
+if (!slot) return;
+openTaskModal(dateStr);
+document.getElementById('taskCategory').value = slot.defaultCat || (slot.type === 'activity' ? 'competency' : 'lesson_plan');
+autoSelectPaDomain();
+document.getElementById('taskTitle').value = slot.type === 'teach'
+? `แผนการจัดการเรียนรู้ / บันทึกหลังสอน รายวิชา ${slot.code}`
+: `บันทึกกิจกรรม${slot.code}`;
+document.getElementById('taskTime').value = `${periodInfo ? periodInfo.time : ''} (คาบ ${periodNum})`;
+document.getElementById('taskSubject').value = `${slot.code}${slot.className ? ' ' + slot.className : ''}${slot.room ? ' (ห้อง ' + slot.room + ')' : ''}`;
+}
+let activeSlotEdit = { dayKey: 'mon', periodNum: 1 };
+function openSlotModal(dayKey, periodNum) {
+activeSlotEdit = { dayKey, periodNum };
+const dayObj = WEEKDAYS_CONFIG.find(d => d.key === dayKey);
+const periodObj = PERIOD_TIMES.find(p => p.num === periodNum);
+const slot = (timetableData[dayKey] && timetableData[dayKey][periodNum]) || { code: '', className: '', room: '', type: 'teach' };
+document.getElementById('slotDayKey').value = dayKey;
+document.getElementById('slotPeriodNum').value = periodNum;
+document.getElementById('slotModalSub').textContent = `วัน${dayObj ? dayObj.label : ''} • คาบ ${periodNum} (${periodObj ? periodObj.time : ''})`;
+document.getElementById('slotModalTitle').textContent = slot.code ? `${slot.code} ${slot.className || ''}` : 'เพิ่ม / แก้ไขคาบเรียน';
+document.getElementById('slotCode').value = slot.code || '';
+document.getElementById('slotType').value = slot.type || 'teach';
+document.getElementById('slotClass').value = slot.className || '';
+document.getElementById('slotRoom').value = slot.room || '';
+document.getElementById('slotModal').classList.remove('hidden');
+lucide.createIcons();
+}
+function closeSlotModal() {
+document.getElementById('slotModal').classList.add('hidden');
+}
+function saveTimetableSlot(e) {
+e.preventDefault();
+const dayKey = document.getElementById('slotDayKey').value;
+const periodNum = Number(document.getElementById('slotPeriodNum').value);
+const code = document.getElementById('slotCode').value.trim();
+const type = document.getElementById('slotType').value;
+const className = document.getElementById('slotClass').value.trim();
+const room = document.getElementById('slotRoom').value.trim();
+if (!timetableData[dayKey]) timetableData[dayKey] = {};
+if (!code || type === 'free') {
+delete timetableData[dayKey][periodNum];
+} else {
+timetableData[dayKey][periodNum] = {
+code,
+className,
+room,
+type,
+defaultCat: type === 'activity' ? 'competency' : 'lesson_plan'
+};
+}
+localStorage.setItem(TIMETABLE_KEY, JSON.stringify(timetableData));
+closeSlotModal();
+renderAll();
+showToast('อัปเดตตารางสอนเรียบร้อยแล้ว');
+}
+function createTaskFromSlot() {
+const dayKey = document.getElementById('slotDayKey').value;
+const periodNum = Number(document.getElementById('slotPeriodNum').value);
+const code = document.getElementById('slotCode').value.trim() || 'รายวิชาในตาราง';
+const type = document.getElementById('slotType').value;
+const className = document.getElementById('slotClass').value.trim();
+const room = document.getElementById('slotRoom').value.trim();
+const periodObj = PERIOD_TIMES.find(p => p.num === periodNum);
+const dayObj = WEEKDAYS_CONFIG.find(d => d.key === dayKey);
+
+const baseDate = new Date(selectedDateStr);
+const currentDow = baseDate.getDay();
+const targetDow = dayObj ? dayObj.dayIndex : currentDow;
+const diff = targetDow - currentDow;
+baseDate.setDate(baseDate.getDate() + diff);
+const targetDateStr = formatDateISO(baseDate);
+closeSlotModal();
+openTaskModal(targetDateStr);
+document.getElementById('taskCategory').value = type === 'activity' ? 'competency' : 'lesson_plan';
+autoSelectPaDomain();
+document.getElementById('taskTitle').value = type === 'teach'
+? `แผนการจัดการเรียนรู้ / บันทึกหลังสอน ${code}`
+: `บันทึกกิจกรรม${code}`;
+document.getElementById('taskTime').value = `${periodObj ? periodObj.time : ''} (คาบ ${periodNum})`;
+document.getElementById('taskSubject').value = `${code}${className ? ' ' + className : ''}${room ? ' (ห้อง ' + room + ')' : ''}`;
+}
+function resetDefaultTimetable() {
+timetableData = getDefaultTimetable2569();
+localStorage.setItem(TIMETABLE_KEY, JSON.stringify(timetableData));
+renderAll();
+showToast('รีเซ็ตตารางสอน ภาคเรียนที่ 2/2569 เรียบร้อยแล้ว');
+}
+
+
+
+function renderSelectedDayTasks() {
+document.getElementById('selectedDateTitle').textContent = formatThaiDate(selectedDateStr);
+const container = document.getElementById('selectedDayTasks');
+const filteredTasks = getFilteredTasks().filter(t => t.date === selectedDateStr);
+if (filteredTasks.length === 0) {
+container.innerHTML = `
+<div class="text-center py-10 px-4">
+<div class="w-12 h-12 rounded-2xl bg-purple-50 text-nsPurple-500 flex items-center justify-center mx-auto mb-3">
+<i data-lucide="calendar-plus" class="w-6 h-6"></i>
+</div>
+<p class="text-sm font-semibold text-slate-700">ไม่มีบันทึกภาระงานในวันนี้</p>
+<p class="text-xs text-slate-400 mt-1">คลิกปุ่ม "+ เพิ่มงาน" ด้านบนเพื่อบันทึกแผนการสอนหรือกิจกรรม</p>
+</div>
+`;
+return;
+}
+container.innerHTML = filteredTasks.map(task => createTaskCardHTML(task, true)).join('');
+}
+function createTaskCardHTML(task, compact = false) {
+const cat = getCategoryById(task.category);
+const isDone = task.status === 'completed';
+const statusBadges = {
+completed: '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">✅ เสร็จสิ้น</span>',
+in_progress: '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-700 border border-amber-200">⏳ กำลังดำเนินการ</span>',
+pending: '<span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">📌 รอดำเนินการ</span>'
+};
+const paLabelMap = {
+domain1: 'PA ด้านที่ 1',
+domain2: 'PA ด้านที่ 2',
+domain3: 'PA ด้านที่ 3'
+};
+return `
+<div class="p-3.5 rounded-2xl border ${isDone ? 'bg-slate-50/80 border-slate-200/80' : 'bg-white border-purple-100 hover:border-nsPurple-400'} shadow-sm transition group">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-start gap-2.5 flex-1 min-w-0">
+<button onclick="toggleTaskStatus('${task.id}')" class="mt-0.5 w-5 h-5 rounded-lg border flex items-center justify-center shrink-0 transition ${isDone ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-slate-300 hover:border-nsPurple-600 bg-white'}" title="คลิกเพื่อเปลี่ยนสถานะเสร็จสิ้น">
+${isDone ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+</button>
+<div class="flex-1 min-w-0">
+<div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[11px] font-semibold border ${cat.bg} ${cat.text} ${cat.border}">
+<span>${cat.short}</span>
+</span>
+${!compact ? `<span class="text-xs font-medium text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">${formatThaiDate(task.date)}</span>` : ''}
+${statusBadges[task.status]}
+</div>
+<h4 class="text-sm font-bold text-slate-800 leading-snug ${isDone ? 'line-through text-slate-400' : ''}">
+${task.title}
+</h4>
+${(task.time || task.subject) ? `
+<div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-xs text-slate-500">
+${task.time ? `<span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-nsPurple-500"></i> ${task.time}</span>` : ''}
+${task.subject ? `<span class="flex items-center gap-1"><i data-lucide="book-open" class="w-3.5 h-3.5 text-nsPurple-500"></i> ${task.subject}</span>` : ''}
+</div>
+` : ''}
+${task.notes ? `<p class="text-xs text-slate-600 mt-2 bg-purple-50/40 p-2.5 rounded-xl border border-purple-100/70 font-body">${task.notes}</p>` : ''}
+${task.link ? `
+<div class="mt-2">
+<a href="${task.link}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-semibold text-nsPurple-700 hover:text-nsPurple-900 bg-purple-50 hover:bg-purple-100 px-2.5 py-1 rounded-lg border border-purple-200/70 transition">
+<i data-lucide="external-link" class="w-3 h-3"></i> เปิดดูร่องรอยหลักฐาน
+</a>
+</div>
+` : ''}
+</div>
+</div>
+<div class="flex items-center gap-1 shrink-0 no-print">
+<button onclick="editTask('${task.id}')" class="p-1.5 text-slate-400 hover:text-nsPurple-700 hover:bg-purple-50 rounded-lg transition" title="แก้ไข">
+<i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+</button>
+<button onclick="confirmDelete('${task.id}')" class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition" title="ลบ">
+<i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+</button>
+</div>
+</div>
+</div>
+`;
+}
+
+
+
+function renderAgendaList() {
+const container = document.getElementById('agendaListContainer');
+const filtered = getFilteredTasks().sort((a, b) => a.date.localeCompare(b.date));
+document.getElementById('agendaCount').textContent = filtered.length;
+if (filtered.length === 0) {
+container.innerHTML = `
+<div class="text-center py-12 text-slate-500">
+<p class="text-base font-semibold">ไม่พบรายการที่ตรงกับเงื่อนไขการค้นหา</p>
+<p class="text-xs mt-1">ลองเปลี่ยนคำค้นหาหรือเลือกหมวดหมู่ "ทั้งหมด"</p>
+</div>
+`;
+return;
+}
+container.innerHTML = filtered.map(task => createTaskCardHTML(task, false)).join('');
+}
+
+
+
+function renderDashboard() {
+
+const paGrid = document.getElementById('paDomainsGrid');
+if (!paGrid) return;
+paGrid.innerHTML = PA_DOMAINS.map(dom => {
+const domTasks = tasks.filter(t => (t.paDomain || getCategoryById(t.category).paDomain) === dom.id);
+const total = domTasks.length;
+const done = domTasks.filter(t => t.status === 'completed').length;
+const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+const colorStyles = {
+purple: { bg: 'bg-purple-50', border: 'border-purple-200', text: 'text-nsPurple-900', bar: 'bg-nsPurple-700' },
+emerald: { bg: 'bg-emerald-50', border: 'border-emerald-200', text: 'text-emerald-900', bar: 'bg-emerald-600' },
+amber: { bg: 'bg-amber-50', border: 'border-amber-200', text: 'text-amber-900', bar: 'bg-amber-500' }
+}[dom.color];
+return `
+<div class="p-4 rounded-2xl border ${colorStyles.border} ${colorStyles.bg}">
+<div class="flex justify-between items-start gap-2">
+<div>
+<h4 class="text-sm font-bold ${colorStyles.text}">${dom.title}</h4>
+<p class="text-xs text-slate-600 mt-0.5">${dom.subtitle}</p>
+</div>
+<span class="text-lg font-extrabold ${colorStyles.text}">${pct}%</span>
+</div>
+<div class="mt-3">
+<div class="flex justify-between text-xs font-medium text-slate-600 mb-1">
+<span>ร่องรอยหลักฐานเสร็จสิ้น</span>
+<span>${done} / ${total} รายการ</span>
+</div>
+<div class="w-full h-2.5 bg-white rounded-full overflow-hidden border border-slate-200/60">
+<div class="h-full ${colorStyles.bar} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+</div>
+</div>
+</div>
+`;
+}).join('');
+
+const grid = document.getElementById('dashboardCategoriesGrid');
+grid.innerHTML = CATEGORIES.map(cat => {
+const catTasks = tasks.filter(t => t.category === cat.id);
+const total = catTasks.length;
+const completed = catTasks.filter(t => t.status === 'completed').length;
+const target = cat.target || 2;
+const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+return `
+<div onclick="filterAndGoAgenda('${cat.id}')" class="p-4 rounded-2xl border border-purple-100 hover:border-nsPurple-400 bg-white shadow-sm hover:shadow transition cursor-pointer flex flex-col justify-between">
+<div>
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-2.5">
+<span class="w-10 h-10 rounded-xl ${cat.bg} flex items-center justify-center text-xl shrink-0 border ${cat.border}">
+${cat.icon}
+</span>
+<div>
+<h3 class="text-sm font-bold text-slate-800 leading-tight">${cat.name}</h3>
+<p class="text-xs text-slate-500 mt-0.5">เสร็จสิ้น ${completed} จาก ${total} รายการ (เป้าหมาย ${target})</p>
+</div>
+</div>
+<span class="text-sm font-bold ${cat.text}">${percent}%</span>
+</div>
+</div>
+<div class="mt-4">
+<div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full ${cat.bar} rounded-full transition-all duration-500" style="width: ${percent}%"></div>
+</div>
+</div>
+</div>
+`;
+}).join('');
+}
+function filterAndGoAgenda(catId) {
+setCategoryFilter(catId);
+switchView('agenda');
+}
+function printOfficialReport() {
+switchView('dashboard');
+setTimeout(() => {
+window.print();
+}, 250);
+}
+
+
+
+function switchView(viewName) {
+currentView = viewName;
+const views = ['calendar', 'timetable', 'agenda'];
+views.forEach(v => {
+const viewEl = document.getElementById(`view${v.charAt(0).toUpperCase() + v.slice(1)}`);
+const tabEl = document.getElementById(`tab${v.charAt(0).toUpperCase() + v.slice(1)}`);
+if (v === viewName) {
+viewEl.classList.remove('hidden');
+tabEl.className = 'flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-semibold bg-nsPurple-700 text-white shadow-sm transition';
+} else {
+viewEl.classList.add('hidden');
+tabEl.className = 'flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-nsPurple-800 transition';
+}
+});
+lucide.createIcons();
+}
+
+
+
+function openTaskModal(presetDate = null) {
+document.getElementById('taskForm').reset();
+document.getElementById('taskId').value = '';
+document.getElementById('modalTitle').innerHTML = `
+<i data-lucide="file-plus-2" class="w-5 h-5 text-nsGold-400"></i>
+<span>เพิ่มบันทึก / กำหนดการสอน</span>
+`;
+document.getElementById('taskDate').value = presetDate || selectedDateStr || formatDateISO(new Date());
+if (activeCategoryFilter !== 'all') {
+document.getElementById('taskCategory').value = activeCategoryFilter;
+}
+autoSelectPaDomain();
+document.getElementById('taskModal').classList.remove('hidden');
+lucide.createIcons();
+}
+function closeTaskModal() {
+document.getElementById('taskModal').classList.add('hidden');
+}
+function editTask(id) {
+const task = tasks.find(t => t.id === id);
+if (!task) return;
+document.getElementById('taskId').value = task.id;
+document.getElementById('taskCategory').value = task.category;
+document.getElementById('taskTitle').value = task.title;
+document.getElementById('taskDate').value = task.date;
+document.getElementById('taskTime').value = task.time || '';
+document.getElementById('taskSubject').value = task.subject || '';
+document.getElementById('taskStatus').value = task.status;
+document.getElementById('taskNotes').value = task.notes || '';
+document.getElementById('taskLink').value = task.link || '';
+document.getElementById('modalTitle').innerHTML = `
+<i data-lucide="pencil" class="w-5 h-5 text-nsGold-400"></i>
+<span>แก้ไขบันทึกภาระงาน</span>
+`;
+document.getElementById('taskModal').classList.remove('hidden');
+lucide.createIcons();
+}
+function saveTask(e) {
+e.preventDefault();
+const id = document.getElementById('taskId').value;
+const taskData = {
+id: id || 'ns-' + Date.now(),
+category: document.getElementById('taskCategory').value,
+paDomain: getCategoryById(document.getElementById('taskCategory').value).paDomain,
+tsarStd: '',
+title: document.getElementById('taskTitle').value.trim(),
+date: document.getElementById('taskDate').value,
+time: document.getElementById('taskTime').value.trim(),
+subject: document.getElementById('taskSubject').value.trim(),
+status: document.getElementById('taskStatus').value,
+notes: document.getElementById('taskNotes').value.trim(),
+link: document.getElementById('taskLink').value.trim()
+};
+if (id) {
+const index = tasks.findIndex(t => t.id === id);
+if (index !== -1) tasks[index] = taskData;
+showToast('อัปเดตข้อมูลเรียบร้อยแล้ว');
+} else {
+tasks.push(taskData);
+selectedDateStr = taskData.date;
+const [y, m] = taskData.date.split('-').map(Number);
+currentYear = y;
+currentMonth = m - 1;
+showToast('เพิ่มบันทึกใหม่เรียบร้อยแล้ว');
+}
+saveToStorage();
+closeTaskModal();
+renderCategoryFilterBar();
+renderAll();
+}
+function toggleTaskStatus(id) {
+const task = tasks.find(t => t.id === id);
+if (!task) return;
+task.status = task.status === 'completed' ? 'pending' : 'completed';
+saveToStorage();
+renderAll();
+showToast(task.status === 'completed' ? 'บันทึกสถานะเสร็จสิ้นแล้ว' : 'เปลี่ยนสถานะเป็นรอดำเนินการ');
+}
+let deleteTargetId = null;
+function confirmDelete(id) {
+deleteTargetId = id;
+document.getElementById('deleteModal').classList.remove('hidden');
+document.getElementById('confirmDeleteBtn').onclick = () => {
+tasks = tasks.filter(t => t.id !== deleteTargetId);
+saveToStorage();
+closeDeleteModal();
+renderCategoryFilterBar();
+renderAll();
+showToast('ลบรายการเรียบร้อยแล้ว');
+};
+}
+function closeDeleteModal() {
+deleteTargetId = null;
+document.getElementById('deleteModal').classList.add('hidden');
+}
+
+
+
+function toggleExportMenu() {
+document.getElementById('exportMenu').classList.toggle('hidden');
+}
+window.addEventListener('click', (e) => {
+const container = document.getElementById('exportDropdownContainer');
+if (container && !container.contains(e.target)) {
+document.getElementById('exportMenu').classList.add('hidden');
+}
+});
+function exportCSV() {
+const statusMap = { completed: 'เสร็จสิ้น', in_progress: 'กำลังดำเนินการ', pending: 'รอดำเนินการ' };
+const paMap = { domain1: 'ด้านที่ 1 การจัดการเรียนรู้', domain2: 'ด้านที่ 2 การส่งเสริมและสนับสนุนฯ', domain3: 'ด้านที่ 3 การพัฒนาตนเองและวิชาชีพ' };
+const metaHeader = [
+`"แบบรายงานภาระงานครูและร่องรอยหลักฐาน (PA / T-SAR)"`,
+`"ผู้รายงาน: ${teacherProfile.name} | ${teacherProfile.position} | โรงเรียนนครสวรรค์ | ${teacherProfile.year}"`,
+''
+];
+const headers = ['วันที่', 'เวลา', 'หมวดหมู่ภาระงาน', 'ด้าน PA', 'มาตรฐาน T-SAR', 'ชื่อเรื่อง/กิจกรรม', 'วิชา/กลุ่มเป้าหมาย', 'สถานะ', 'รายละเอียด/ผลลัพธ์', 'ลิงก์หลักฐาน'];
+const rows = tasks.map(t => {
+const cat = getCategoryById(t.category);
+return [
+t.date,
+t.time || '',
+cat.name,
+paMap[t.paDomain] || '',
+t.tsarStd || '',
+t.title,
+t.subject || '',
+statusMap[t.status] || t.status,
+(t.notes || '').replace(/\n/g, ' '),
+t.link || ''
+].map(val => `"${String(val).replace(/"/g, '""')}"`).join(',');
+});
+const csvContent = '\uFEFF' + [...metaHeader, headers.join(','), ...rows].join('\n');
+const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = `รายงานภาระงานครู_พัชรา_ทาเอื้อ_โรงเรียนนครสวรรค์_${formatDateISO(new Date())}.csv`;
+a.click();
+URL.revokeObjectURL(url);
+toggleExportMenu();
+showToast('ส่งออกไฟล์ Excel (CSV) เรียบร้อยแล้ว');
+}
+function exportJSON() {
+const payload = {
+profile: teacherProfile,
+tasks: tasks,
+exportedAt: new Date().toISOString()
+};
+const dataStr = JSON.stringify(payload, null, 2);
+const blob = new Blob([dataStr], { type: 'application/json' });
+const url = URL.createObjectURL(blob);
+const a = document.createElement('a');
+a.href = url;
+a.download = `backup_ครูพัชรา_โรงเรียนนครสวรรค์_${formatDateISO(new Date())}.json`;
+a.click();
+URL.revokeObjectURL(url);
+toggleExportMenu();
+showToast('สำรองข้อมูล JSON เรียบร้อยแล้ว');
+}
+function importJSON(event) {
+const file = event.target.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = function(e) {
+try {
+const parsed = JSON.parse(e.target.result);
+if (Array.isArray(parsed)) {
+tasks = parsed;
+} else if (parsed.tasks && Array.isArray(parsed.tasks)) {
+tasks = parsed.tasks;
+if (parsed.profile) {
+teacherProfile = parsed.profile;
+localStorage.setItem(PROFILE_KEY, JSON.stringify(teacherProfile));
+updateProfileUI();
+}
+}
+saveToStorage();
+renderCategoryFilterBar();
+renderAll();
+toggleExportMenu();
+showToast('กู้คืนข้อมูลจากไฟล์ JSON สำเร็จ');
+} catch (err) {
+showToast('รูปแบบไฟล์ JSON ไม่ถูกต้อง');
+}
+};
+reader.readAsText(file);
+event.target.value = '';
+}
+function showToast(msg) {
+const toast = document.getElementById('toast');
+document.getElementById('toastMessage').textContent = msg;
+toast.classList.remove('translate-y-20', 'opacity-0');
+setTimeout(() => {
+toast.classList.add('translate-y-20', 'opacity-0');
+}, 3000);
+}
+window.addEventListener('DOMContentLoaded', async () => { await loadKmsData(); renderCommonShell('timetable'); initUI(); });
+Object.defineProperty(window,'selectedDateStr',{configurable:true,get:()=>selectedDateStr,set:v=>selectedDateStr=v});if(typeof switchView==='function')window.switchView=switchView;if(typeof applyFilters==='function')window.applyFilters=applyFilters;if(typeof goToToday==='function')window.goToToday=goToToday;if(typeof changeMonth==='function')window.changeMonth=changeMonth;if(typeof openTaskModal==='function')window.openTaskModal=openTaskModal;if(typeof resetDefaultTimetable==='function')window.resetDefaultTimetable=resetDefaultTimetable;if(typeof print==='function')window.print=print;if(typeof resetSampleData==='function')window.resetSampleData=resetSampleData;if(typeof closeTaskModal==='function')window.closeTaskModal=closeTaskModal;if(typeof saveTask==='function')window.saveTask=saveTask;if(typeof autoSelectPaDomain==='function')window.autoSelectPaDomain=autoSelectPaDomain;if(typeof closeDeleteModal==='function')window.closeDeleteModal=closeDeleteModal;if(typeof closeSlotModal==='function')window.closeSlotModal=closeSlotModal;if(typeof saveTimetableSlot==='function')window.saveTimetableSlot=saveTimetableSlot;if(typeof createTaskFromSlot==='function')window.createTaskFromSlot=createTaskFromSlot;if(typeof setCategoryFilter==='function')window.setCategoryFilter=setCategoryFilter;if(typeof selectDate==='function')window.selectDate=selectDate;if(typeof openSlotModal==='function')window.openSlotModal=openSlotModal;if(typeof quickLogFromDailySlot==='function')window.quickLogFromDailySlot=quickLogFromDailySlot;if(typeof toggleTaskStatus==='function')window.toggleTaskStatus=toggleTaskStatus;if(typeof editTask==='function')window.editTask=editTask;if(typeof confirmDelete==='function')window.confirmDelete=confirmDelete;if(typeof filterAndGoAgenda==='function')window.filterAndGoAgenda=filterAndGoAgenda;
+})();
+  </script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+body {
+  background: linear-gradient(180deg, #FAF6FB 0%, #FCFAFD 45%, #F1E8F4 100%);
+  color: #1E293B;
+}
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #F4ECF7; }
+::-webkit-scrollbar-thumb { background: #9A5DAE; border-radius: 10px; }
+.section-header-gradient { background: linear-gradient(90deg, #742B90 0%, #8D4AA2 70%, #A56AB7 100%); }
+.footer-wave-bg { background: linear-gradient(100deg, #742B90 0%, #8D4AA2 48%, #A56AB7 100%); }
+
+/* โหมดฝังใน Google Sites (?embed=1) จะซ่อน Top Nav และ Footer เพื่อไม่ให้ซ้อนกับเมนูของ Google Sites */
+body.gsite-embed .gsite-hide { display: none !important; }
+body.gsite-embed main { padding-top: 0.75rem !important; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white !important; }
+}

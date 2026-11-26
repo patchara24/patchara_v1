@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="th" data-role="user">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>หน้าย่อย 12 ด้าน | Teacher KMS นางสาวพัชรา ทาเอื้อ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Prompt', 'Sarabun', 'sans-serif'], body: ['Sarabun', 'sans-serif'] },
+          colors: {
+            kmsPurple: { 50: '#FAF6FB', 100: '#F4ECF7', 200: '#E7D8EF', 300: '#D5B9E1', 400: '#B98CCA', 500: '#9A5DAE', 600: '#814297', 700: '#742B90', 800: '#5B2072', 900: '#431853', 950: '#2A0F35' },
+            kmsGold: { 300: '#D5B9E1', 400: '#B98CCA', 500: '#9A5DAE' }
+          },
+          boxShadow: { 'kms-card': '0 4px 20px -2px rgba(116, 43, 144, 0.08)', 'kms-pill': '0 4px 12px rgba(116, 43, 144, 0.28)' }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/kms-theme.css">
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+  <nav id="topNavBar" class="bg-white/95 backdrop-blur-md border-b border-purple-200/80 shadow-sm sticky top-0 z-30 no-print gsite-hide"></nav>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <aside id="leftSidebarContainer" class="lg:col-span-3 space-y-4 no-print"></aside>
+      <div class="lg:col-span-9 space-y-6">
+        
+  <div class="bg-white rounded-2xl shadow-kms-card border border-purple-200/80 overflow-hidden">
+    <div class="section-header-gradient px-5 py-4 text-white flex items-center gap-3">
+      <span class="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl shrink-0">💼</span>
+      <div>
+        <span class="px-2 py-0.5 text-[11px] font-bold bg-kmsGold-400 text-kmsPurple-950 rounded-md">ภาระหน้าที่ 12 ด้าน</span>
+        <h2 class="text-lg sm:text-xl font-bold mt-0.5">หน้าย่อยภาระหน้าที่และงานครูทั้ง 12 ด้าน</h2>
+        <p class="text-xs text-purple-100">คลิกเลือกแต่ละด้านเพื่อเปิดดูรายการเอกสารและร่องรอยหลักฐานการปฏิบัติงาน</p>
+      </div>
+    </div>
+    <div id="duties12Grid" class="p-5 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+  </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer id="footerContainer" class="footer-wave-bg text-white mt-8 relative overflow-hidden no-print gsite-hide"></footer>
+
+  <script src="assets/js/kms-core.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadKmsData();
+      renderCommonShell('duties');
+      
+  document.getElementById('duties12Grid').innerHTML = TWELVE_TOPICS.map(t => {
+    const count = kmsRecords.filter(r => r.category === t.id).length;
+    return `
+      <a href="${getPageHref(t.file)}" class="group p-4 rounded-2xl border border-purple-100 hover:border-kmsPurple-500 bg-purple-50/30 hover:bg-white hover:shadow-md transition flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between">
+            <span class="text-2xl">${t.icon}</span>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-kmsPurple-900">${count} รายการ</span>
+          </div>
+          <h4 class="font-bold text-slate-800 group-hover:text-kmsPurple-800 mt-3 text-sm">${t.title}</h4>
+          <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${t.desc}</p>
+        </div>
+        <div class="mt-4 pt-2 border-t border-purple-100 flex items-center justify-between text-[11px] text-kmsPurple-700 font-semibold">
+          <span>โฟลเดอร์: ${t.folder.split('/')[1]}</span>
+          <span>เปิดดู &rarr;</span>
+        </div>
+      </a>`;
+  }).join('');
+
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

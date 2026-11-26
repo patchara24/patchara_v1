@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="th" data-role="user">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>5. วิจัยในชั้นเรียน | Teacher KMS นางสาวพัชรา ทาเอื้อ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Prompt', 'Sarabun', 'sans-serif'], body: ['Sarabun', 'sans-serif'] },
+          colors: {
+            kmsPurple: { 50: '#FAF6FB', 100: '#F4ECF7', 200: '#E7D8EF', 300: '#D5B9E1', 400: '#B98CCA', 500: '#9A5DAE', 600: '#814297', 700: '#742B90', 800: '#5B2072', 900: '#431853', 950: '#2A0F35' },
+            kmsGold: { 300: '#D5B9E1', 400: '#B98CCA', 500: '#9A5DAE' }
+          },
+          boxShadow: { 'kms-card': '0 4px 20px -2px rgba(116, 43, 144, 0.08)', 'kms-pill': '0 4px 12px rgba(116, 43, 144, 0.28)' }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/kms-theme.css">
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+  <nav id="topNavBar" class="bg-white/95 backdrop-blur-md border-b border-purple-200/80 shadow-sm sticky top-0 z-30 no-print gsite-hide"></nav>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <aside id="leftSidebarContainer" class="lg:col-span-3 space-y-4 no-print"></aside>
+      <div class="lg:col-span-9 space-y-6">
+        
+      <div class="bg-white rounded-2xl shadow-kms-card border border-purple-200/80 overflow-hidden">
+        <div class="section-header-gradient px-5 py-4 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl shrink-0">🔬</span>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 text-[11px] font-bold bg-kmsGold-400 text-kmsPurple-950 rounded-md">หน้าแสดงผล (ดูอย่างเดียว)</span>
+                <span class="text-xs text-purple-200">นางสาวพัชรา ทาเอื้อ • โรงเรียนนครสวรรค์</span>
+              </div>
+              <h2 class="text-lg sm:text-xl font-bold mt-0.5">5. วิจัยในชั้นเรียน</h2>
+              <p class="text-xs text-purple-100">งานวิจัยเพื่อพัฒนาผู้เรียนและแก้ปัญหาการเรียนรู้ในรายวิชาสังคมศึกษา ศาสนา และวัฒนธรรม</p>
+            </div>
+          </div>
+          <a href="index.html" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition flex items-center gap-1 self-start sm:self-auto no-print">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> กลับหน้าแรก
+          </a>
+        </div>
+        <div id="topicRecordsContainer" class="p-5"></div>
+      </div>
+    
+      </div>
+    </div>
+  </main>
+
+  <footer id="footerContainer" class="footer-wave-bg text-white mt-8 relative overflow-hidden no-print gsite-hide"></footer>
+
+  <script src="assets/js/kms-core.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadKmsData();
+      renderCommonShell('research');
+      
+      const items = kmsRecords.filter(r => r.category === 'research');
+      const linkedCount = items.filter(r => r.link && r.link.trim()).length;
+      document.getElementById('topicRecordsContainer').innerHTML = `
+        <div class="mb-5 p-3.5 rounded-2xl bg-purple-50/80 border border-purple-200 flex flex-wrap items-center justify-between gap-2 text-xs no-print">
+          <div class="flex items-center gap-1.5 text-slate-600">
+            <a href="${getPageHref('index.html')}" class="hover:text-kmsPurple-800 font-semibold">หน้าแรก</a><span>/</span>
+            <a href="${getPageHref('duties-12.html')}" class="hover:text-kmsPurple-800 font-semibold">หน้าย่อย 12 ด้าน</a><span>/</span>
+            <span class="font-bold text-kmsPurple-900">5. วิจัยในชั้นเรียน</span>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-white border border-purple-200 text-kmsPurple-900 font-bold">เอกสาร ${items.length} รายการ (แนบลิงก์ ${linkedCount})</span>
+        </div>
+        ${items.length === 0 ? `
+          <div class="text-center py-12 px-4 rounded-2xl border-2 border-dashed border-purple-200 bg-purple-50/30">
+            <div class="text-4xl mb-2">🔬</div>
+            <h4 class="text-base font-bold text-slate-800">ยังไม่มีรายการร่องรอยหลักฐานในหน้าย่อยนี้</h4>
+            <p class="text-xs text-slate-500 mt-1">ผู้ดูแลระบบสามารถเพิ่มเอกสารได้ผ่านหน้า Admin</p>
+          </div>` : `
+          <div class="space-y-3">
+            ${items.map(item => `
+              <div class="p-4 rounded-2xl border border-purple-200 bg-white hover:border-kmsPurple-500 transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-start gap-3 min-w-0">
+                  <span class="mt-0.5 w-8 h-8 rounded-xl bg-purple-100 text-kmsPurple-800 flex items-center justify-center shrink-0"><i data-lucide="file-text" class="w-4 h-4"></i></span>
+                  <div class="min-w-0 space-y-1">
+                    ${(item.subject || item.date) ? `<div class="flex flex-wrap items-center gap-1.5 text-[11px]">${item.subject ? `<span class="px-2 py-0.5 rounded-md font-semibold bg-purple-50 text-kmsPurple-800">${item.subject}</span>` : ''}${item.date ? `<span class="text-slate-400">(${item.date})</span>` : ''}</div>` : ''}
+                    <h4 class="text-sm sm:text-base font-bold text-slate-800">${item.title}</h4>
+                    ${item.desc ? `<p class="text-xs text-slate-600 font-body leading-relaxed">${item.desc}</p>` : ''}
+                  </div>
+                </div>
+                <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+                  ${item.link ? `<a href="${getAssetHref(item.link)}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-kmsPurple-700 hover:bg-kmsPurple-800 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> เปิดดูเอกสาร / หลักฐาน</a>` : '<span class="text-[11px] text-slate-400">ไม่มีไฟล์แนบ</span>'}
+                </div>
+              </div>`).join('')}
+          </div>`}
+        <div class="mt-6 pt-4 border-t border-purple-100 flex flex-wrap items-center justify-between gap-3 no-print">
+          <a href="topic-04-supervision.html" class="px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-kmsPurple-900 text-xs font-bold flex items-center gap-1.5"><i data-lucide="chevron-left" class="w-4 h-4"></i><span>ก่อนหน้า: 4. นิเทศการสอน</span></a>
+          <a href="${getPageHref('dashboard.html')}" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold flex items-center gap-1.5"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>กลับหน้า Dashboard</span></a>
+          <a href="topic-06-competency.html" class="px-3.5 py-2 rounded-xl bg-purple-50 hover:bg-purple-100 text-kmsPurple-900 text-xs font-bold flex items-center gap-1.5"><span>ถัดไป: 6. กิจกรรมเสริมสร้างสมรรถนะ</span><i data-lucide="chevron-right" class="w-4 h-4"></i></a>
+        </div>`;
+    
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

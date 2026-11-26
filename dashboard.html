@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th" data-role="user">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard ภาพรวม | Teacher KMS นางสาวพัชรา ทาเอื้อ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700;800&family=Sarabun:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Prompt', 'Sarabun', 'sans-serif'], body: ['Sarabun', 'sans-serif'] },
+          colors: {
+            kmsPurple: { 50: '#FAF6FB', 100: '#F4ECF7', 200: '#E7D8EF', 300: '#D5B9E1', 400: '#B98CCA', 500: '#9A5DAE', 600: '#814297', 700: '#742B90', 800: '#5B2072', 900: '#431853', 950: '#2A0F35' },
+            kmsGold: { 300: '#D5B9E1', 400: '#B98CCA', 500: '#9A5DAE' }
+          },
+          boxShadow: { 'kms-card': '0 4px 20px -2px rgba(116, 43, 144, 0.08)', 'kms-pill': '0 4px 12px rgba(116, 43, 144, 0.28)' }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="assets/css/kms-theme.css">
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+  <nav id="topNavBar" class="bg-white/95 backdrop-blur-md border-b border-purple-200/80 shadow-sm sticky top-0 z-30 no-print gsite-hide"></nav>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <aside id="leftSidebarContainer" class="lg:col-span-3 space-y-4 no-print"></aside>
+      <div class="lg:col-span-9 space-y-6">
+        
+  <div class="bg-white rounded-2xl shadow-kms-card border border-purple-200/80 overflow-hidden">
+    <div class="section-header-gradient px-5 py-4 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <span class="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center text-2xl shrink-0">📊</span>
+        <div>
+          <span class="px-2 py-0.5 text-[11px] font-bold bg-kmsGold-400 text-kmsPurple-950 rounded-md">Dashboard ภาพรวม</span>
+          <h2 class="text-lg sm:text-xl font-bold mt-0.5">สรุปผลการปฏิบัติงานและร่องรอยหลักฐาน 12 ด้าน</h2>
+          <p class="text-xs text-purple-100">นางสาวพัชรา ทาเอื้อ • โรงเรียนนครสวรรค์ • เชื่อมโยงหน้าย่อยครบทั้ง 12 หน้า</p>
+        </div>
+      </div>
+      <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition flex items-center gap-1.5 self-start sm:self-auto no-print">
+        <i data-lucide="printer" class="w-4 h-4"></i> พิมพ์รายงาน
+      </button>
+    </div>
+    <div id="dashboardBody" class="p-5"></div>
+  </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer id="footerContainer" class="footer-wave-bg text-white mt-8 relative overflow-hidden no-print gsite-hide"></footer>
+
+  <script src="assets/js/kms-core.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', async () => {
+      await loadKmsData();
+      renderCommonShell('pa_summary');
+      
+  const evidence = kmsRecords.filter(r => r.category !== 'news');
+  const linked = evidence.filter(r => r.link && r.link.trim()).length;
+  const activeCats = TWELVE_TOPICS.filter(t => evidence.some(r => r.category === t.id)).length;
+  const maxItems = Math.max(1, ...TWELVE_TOPICS.map(t => evidence.filter(r => r.category === t.id).length));
+
+  document.getElementById('dashboardBody').innerHTML = `
+    <div class="space-y-6">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="p-4 rounded-2xl bg-gradient-to-br from-kmsPurple-800 to-kmsPurple-700 text-white"><p class="text-xs text-purple-200">เอกสารร่องรอยหลักฐานรวม</p><p class="text-2xl sm:text-3xl font-extrabold mt-1">${evidence.length} <span class="text-xs font-normal">รายการ</span></p></div>
+        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200"><p class="text-xs text-amber-900 font-bold">แนบลิงก์เอกสาร / Drive</p><p class="text-2xl sm:text-3xl font-extrabold text-amber-700 mt-1">${linked} <span class="text-xs font-normal">รายการ</span></p></div>
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200"><p class="text-xs text-emerald-900 font-bold">ความครอบคลุม 12 ด้าน</p><p class="text-2xl sm:text-3xl font-extrabold text-emerald-700 mt-1">${activeCats} / 12 <span class="text-xs font-normal">ด้าน</span></p></div>
+        <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200"><p class="text-xs text-kmsPurple-900 font-bold">ภาระงานสอน (2/2569)</p><p class="text-2xl sm:text-3xl font-extrabold text-kmsPurple-800 mt-1">17 <span class="text-xs font-normal">คาบ/สัปดาห์</span></p></div>
+      </div>
+
+      <div class="p-4 sm:p-5 rounded-2xl border border-purple-200 bg-white space-y-3">
+        <h3 class="text-sm sm:text-base font-bold text-kmsPurple-900 flex items-center gap-2"><i data-lucide="bar-chart-2" class="w-4 h-4 text-kmsPurple-700"></i><span>กราฟสรุปจำนวนเอกสารแยกตามหน้าย่อยทั้ง 12 ด้าน</span></h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-3 pt-1">
+          ${TWELVE_TOPICS.map(t => {
+            const c = evidence.filter(r => r.category === t.id).length;
+            return `<a href="${getPageHref(t.file)}" class="group block space-y-1"><div class="flex justify-between text-xs"><span class="font-semibold text-slate-700 group-hover:text-kmsPurple-800 truncate">${t.icon} ${t.title}</span><span class="font-bold text-kmsPurple-800 shrink-0">${c} เอกสาร</span></div><div class="w-full h-2.5 bg-purple-100/70 rounded-full overflow-hidden"><div class="h-full bg-gradient-to-r from-kmsPurple-700 to-purple-500 rounded-full" style="width:${Math.round((c / maxItems) * 100)}%"></div></div></a>`;
+          }).join('')}
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-purple-200">
+        <table class="w-full border-collapse text-xs sm:text-sm">
+          <thead><tr class="section-header-gradient text-white"><th class="p-2.5 border border-purple-600 text-left">หน้าย่อยภาระงานทั้ง 12 ด้าน</th><th class="p-2.5 border border-purple-600 text-center w-28">จำนวนเอกสาร</th><th class="p-2.5 border border-purple-600 text-center w-28">แนบลิงก์แล้ว</th><th class="p-2.5 border border-purple-600 text-center w-36 no-print">เปิดหน้าย่อย</th></tr></thead>
+          <tbody class="divide-y divide-purple-100 bg-white">
+            ${TWELVE_TOPICS.map(t => {
+              const items = evidence.filter(r => r.category === t.id);
+              return `<tr class="hover:bg-purple-50/40"><td class="p-2.5 border border-purple-100 font-semibold text-slate-800">${t.icon} ${t.title}</td><td class="p-2.5 border border-purple-100 text-center font-bold text-kmsPurple-800">${items.length}</td><td class="p-2.5 border border-purple-100 text-center font-bold text-amber-700">${items.filter(r => r.link && r.link.trim()).length}</td><td class="p-2.5 border border-purple-100 text-center no-print"><a href="${getPageHref(t.file)}" class="inline-block px-3 py-1 rounded-lg bg-purple-100 hover:bg-purple-200 text-kmsPurple-900 text-xs font-semibold">เปิดหน้า &rarr;</a></td></tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>`;
+
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
